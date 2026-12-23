@@ -32,6 +32,13 @@
       animation: pulse-ring 2.6s ease-in-out infinite;
     }
   </style>
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#059669">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NutriPlate">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
 </head>
 <body class="min-h-screen pb-24 md:pb-10">
 
@@ -2049,5 +2056,14 @@ For EVERY visible food item on the plate:
     renderAll();
     initFirebase();
   </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker
+        .register('./sw.js', { scope: './' })
+        .catch((err) => console.error('SW registration failed:', err));
+    });
+  }
+</script>
 </body>
 </html>

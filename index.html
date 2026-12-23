@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NutriPlate 100% — AI Plate Scanner & Nutrient Tracker</title>
+  <title>NutriPlate 100% — Online AI Food Scanner & Nutrient Tracker</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,31 +14,25 @@
       background-color: #F8FAFC;
       color: #0F172A;
     }
-    /* Custom subtle scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #F1F5F9; }
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
-    /* Range slider styling */
-    input[type="range"] {
-      accent-color: #059669;
-    }
+    input[type="range"] { accent-color: #059669; }
     @keyframes pulse-ring {
       0% { transform: scale(0.96); opacity: 0.7; }
       50% { transform: scale(1.02); opacity: 1; }
       100% { transform: scale(0.96); opacity: 0.7; }
     }
-    .animate-plate-guide {
-      animation: pulse-ring 2.6s ease-in-out infinite;
-    }
+    .animate-plate-guide { animation: pulse-ring 2.6s ease-in-out infinite; }
   </style>
   <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#059669">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="NutriPlate">
-<link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <meta name="theme-color" content="#059669">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NutriPlate">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
 </head>
 <body class="min-h-screen pb-24 md:pb-10">
 
@@ -56,11 +50,11 @@
           </div>
           <div>
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">NutriPlate 100%</h1>
-            <p class="text-[11px] font-medium text-slate-500">AI Plate Scanner &bull; Macro &amp; Micro Tracker</p>
+            <p class="text-[11px] font-medium text-slate-500">Online AI Food Scanner &bull; Macro &amp; Micro Tracker</p>
           </div>
         </div>
-        <span id="sync-badge" class="sm:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Ready
+        <span id="online-badge-mobile" class="sm:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Online
         </span>
       </div>
 
@@ -78,8 +72,8 @@
         <button id="btn-today" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition">
           Today
         </button>
-        <span id="sync-badge-desktop" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Auto-Saved
+        <span id="online-badge-desktop" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Online
         </span>
       </div>
     </div>
@@ -89,7 +83,11 @@
       <div class="max-w-6xl mx-auto px-4 flex items-center gap-2">
         <button data-tab="scan" class="nav-tab px-4 py-3 text-sm font-semibold border-b-2 transition flex items-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          Scan Plate
+          Scan Food
+        </button>
+        <button data-tab="manual" class="nav-tab px-4 py-3 text-sm font-semibold border-b-2 transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+          Manual Plate
         </button>
         <button data-tab="dashboard" class="nav-tab px-4 py-3 text-sm font-semibold border-b-2 transition flex items-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
@@ -97,11 +95,11 @@
         </button>
         <button data-tab="history" class="nav-tab px-4 py-3 text-sm font-semibold border-b-2 transition flex items-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          History &amp; Log
+          History
         </button>
         <button data-tab="targets" class="nav-tab px-4 py-3 text-sm font-semibold border-b-2 transition flex items-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          Targets &amp; Profile
+          Targets &amp; Key
         </button>
       </div>
     </nav>
@@ -110,36 +108,57 @@
   <!-- Main Content Container -->
   <main class="max-w-6xl mx-auto px-4 py-5 space-y-6">
 
-    <!-- ==================== TAB 1: SCAN PLATE ==================== -->
-    <section id="tab-scan" class="tab-panel space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- ==================== TAB 1: ONLINE CAMERA SCANNER ==================== -->
+    <section id="tab-scan" class="tab-panel space-y-5">
 
-        <!-- Left: Live Camera & Capture Card -->
+      <!-- One-Time Online API Key Setup Banner -->
+      <div id="api-key-banner" class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <div class="flex-1">
+          <h3 class="text-xs sm:text-sm font-bold text-amber-950">Connect Online AI Camera (Home Food, Junk Food &amp; Chocolates)</h3>
+          <p class="text-[11px] sm:text-xs text-amber-800 mt-0.5">
+            Paste a free Gemini API key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="underline font-bold">Google AI Studio</a> once. Saved privately on this device.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="password" id="banner-api-key" placeholder="AIzaSy..." class="flex-1 sm:w-56 px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <button id="btn-save-banner-key" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold whitespace-nowrap transition">
+            Save Key
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Live Camera Card -->
         <div class="lg:col-span-5 space-y-4">
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2">
               <div>
-                <h2 class="text-sm font-bold text-slate-900">Live Plate Camera</h2>
-                <p class="text-xs text-slate-500">Center your plate inside the guide for approximate quantity analysis</p>
+                <h2 class="text-sm font-bold text-slate-900">Universal Online Food Camera</h2>
+                <p class="text-xs text-slate-500">Scans meals, street food, chips, fast food &amp; chocolates</p>
               </div>
-              <button id="btn-flip-cam" class="hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="Switch Front/Rear Camera">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              </button>
+              <div class="flex items-center gap-1.5">
+                <span id="camera-ai-status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                  <span class="w-1.5 h-1.5 rounded-full bg-current"></span> Setup Key
+                </span>
+                <button id="btn-flip-cam" class="hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="Switch Front/Rear Camera">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                </button>
+              </div>
             </div>
 
             <!-- Camera Viewport -->
             <div class="relative bg-slate-900 aspect-[4/3] w-full flex items-center justify-center overflow-hidden">
               <video id="camera-video" autoplay playsinline muted class="w-full h-full object-cover hidden"></video>
-              <img id="captured-preview" alt="Captured Plate" class="w-full h-full object-cover hidden" />
+              <img id="captured-preview" alt="Captured Food" class="w-full h-full object-cover hidden" />
               <canvas id="capture-canvas" class="hidden"></canvas>
 
-              <!-- Plate Framing Overlay -->
-              <div id="plate-overlay" class="pointer-events-none absolute inset-0 flex items-center justify-center">
+              <!-- Framing Overlay -->
+              <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
                 <div class="w-52 h-52 sm:w-60 sm:h-60 rounded-full border-2 border-dashed border-emerald-400/80 animate-plate-guide flex items-center justify-center">
                   <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full border border-white/25"></div>
                 </div>
                 <span class="absolute bottom-3 px-3 py-1 rounded-full bg-slate-900/75 text-white text-[11px] font-medium backdrop-blur-sm">
-                  Keep full plate visible for gram estimation
+                  Point at any plate, snack pack, or chocolate bar
                 </span>
               </div>
 
@@ -149,14 +168,14 @@
                   <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                 </div>
                 <p class="text-sm font-semibold text-white">Camera is off</p>
-                <p class="text-xs text-slate-400 mt-1">Start live webcam, upload a plate photo, or try the Andhra sample plate.</p>
+                <p class="text-xs text-slate-400 mt-1">Start camera or upload a photo to scan any food online.</p>
               </div>
 
               <!-- Scanning Loader Overlay -->
-              <div id="scan-loader" class="hidden absolute inset-0 z-20 bg-slate-900/80 backdrop-blur-sm flex flex-col items-center justify-center text-white p-6 text-center">
+              <div id="scan-loader" class="hidden absolute inset-0 z-20 bg-slate-900/85 backdrop-blur-sm flex flex-col items-center justify-center text-white p-6 text-center">
                 <div class="w-10 h-10 border-4 border-emerald-400 border-t-transparent rounded-full animate-spin mb-3"></div>
-                <p class="text-sm font-bold">Analyzing Plate &amp; Estimating Portions...</p>
-                <p class="text-xs text-slate-300 mt-1">Checking Andhra dishes, approximate grams, macros &amp; 13 micronutrients</p>
+                <p class="text-sm font-bold">Searching Food Online...</p>
+                <p class="text-xs text-slate-300 mt-1">Recognizing dishes, wrappers, chocolates, grams, macros &amp; 13 micros</p>
               </div>
             </div>
 
@@ -175,16 +194,16 @@
               </div>
 
               <button id="btn-scan-plate" disabled class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                Scan &amp; Estimate Plate
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+                Scan Any Food Online
               </button>
 
               <div class="pt-1 border-t border-slate-100 flex items-center justify-between gap-2">
                 <button id="btn-sample-plate" class="flex-1 py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition">
-                  ✨ Try Sample Andhra Plate (Demo)
+                  ✨ Try Sample Plate
                 </button>
-                <button id="btn-open-manual-direct" class="py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition">
-                  + Manual Bar
+                <button onclick="switchTab('manual')" class="py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition">
+                  Manual Plate →
                 </button>
               </div>
             </div>
@@ -193,7 +212,7 @@
           <!-- Quick Today's Summary Pill -->
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Today's Progress So Far</span>
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Today's Progress</span>
               <span id="scan-today-score" class="text-xs font-extrabold text-emerald-600">0% Overall</span>
             </div>
             <div class="grid grid-cols-4 gap-2 text-center">
@@ -217,83 +236,64 @@
           </div>
         </div>
 
-        <!-- Right: Doubt-Fix Review & Manual Bar -->
+        <!-- Right: Scanned Plate Review & Doubt Verification -->
         <div class="lg:col-span-7 space-y-4">
 
           <!-- Empty State before scan -->
           <div id="review-empty" class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
             <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             </div>
-            <h3 class="text-base font-bold text-slate-900">Doubt-Fix &amp; Quantity Verification Bar</h3>
+            <h3 class="text-base font-bold text-slate-900">Scan Any Food — Healthy or Junk</h3>
             <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mt-1.5">
-              Scan your plate with the webcam or click <strong>Try Sample Andhra Plate</strong>. Any uncertain dish or portion will be highlighted in amber so you can verify, swap from your 122-food database, or adjust grams before logging.
+              Point your camera at rice &amp; curry, burgers, pizza, chips, street snacks, or chocolate bars like Dairy Milk or KitKat. Detected items and estimated grams appear here for quick confirmation.
+            </p>
+            <p class="text-xs text-slate-400 mt-3">
+              Eating your usual regular meal? Tap the separate <button onclick="switchTab('manual')" class="text-emerald-600 font-bold hover:underline">Manual Plate</button> tab.
             </p>
           </div>
 
-          <!-- Active Plate Review Panel -->
+          <!-- Active Scanned Plate Panel -->
           <div id="review-panel" class="hidden space-y-4">
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
               <div class="px-4 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                    Detected Plate Items
+                    Scanned Items
                     <span id="doubt-count-badge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
-                      1 Doubt
+                      1 Verify
                     </span>
                   </h3>
-                  <p class="text-xs text-slate-500">Verify approximate grams or swap any flagged item below</p>
+                  <p class="text-xs text-slate-500">Adjust grams or verify flagged items before logging</p>
                 </div>
-                <div class="flex items-center gap-2">
-                  <button id="btn-add-item-manual" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold border border-indigo-200 transition">
-                    + Add Food
-                  </button>
-                  <button id="btn-clear-plate" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-semibold transition">
-                    Clear
-                  </button>
-                </div>
+                <button id="btn-clear-plate" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-semibold transition">
+                  Clear
+                </button>
               </div>
 
               <!-- Detected Items List -->
               <div id="plate-items-list" class="p-4 space-y-3"></div>
 
-              <!-- Hidden Plate Extras Quick-Add -->
-              <div class="px-4 py-3 bg-slate-50 border-t border-slate-100">
-                <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Hidden Plate Extras (Often Missed by Camera)</p>
-                <div id="hidden-extras-chips" class="flex flex-wrap gap-1.5"></div>
+              <!-- Quick Online Add to Scanned Plate -->
+              <div class="px-4 py-3 bg-indigo-50/40 border-t border-indigo-100 flex flex-col sm:flex-row gap-2">
+                <input type="text" id="scan-quick-ai-input" placeholder="Camera missed something? Type any food/chocolate to add online..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-indigo-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button id="btn-scan-quick-ai" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold whitespace-nowrap transition">
+                  ✨ Add Online
+                </button>
               </div>
 
-              <!-- Manual Search & AI Lookup Drawer (Collapsible inside Review) -->
-              <div id="manual-bar-drawer" class="hidden border-t border-indigo-100 bg-indigo-50/40 p-4 space-y-3">
-                <div class="flex items-center justify-between">
-                  <div>
-                    <h4 id="manual-bar-title" class="text-xs font-bold text-indigo-950 uppercase tracking-wider">Manual Food Bar (122 Preloaded Foods + AI Lookup)</h4>
-                    <p id="manual-bar-subtitle" class="text-[11px] text-indigo-700">Search Andhra &amp; everyday dishes or type any custom food for AI lookup</p>
-                  </div>
-                  <button id="btn-close-manual-bar" class="p-1.5 rounded-lg hover:bg-indigo-100 text-indigo-700 text-xs font-bold">✕ Close</button>
-                </div>
-
-                <div class="flex flex-col sm:flex-row gap-2">
-                  <input type="text" id="manual-search-input" placeholder="Search 122 foods (e.g., Pesarattu, Tomato Pappu, Chicken Curry)..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-indigo-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                  <button id="btn-ai-lookup" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition whitespace-nowrap flex items-center justify-center gap-1.5">
-                    <span>✨ AI Lookup</span>
-                  </button>
-                </div>
-
-                <!-- Category Filter Pills -->
-                <div id="manual-category-pills" class="flex gap-1.5 overflow-x-auto pb-1"></div>
-
-                <!-- Search Results List -->
-                <div id="manual-search-results" class="max-h-56 overflow-y-auto space-y-1.5 pr-1"></div>
+              <!-- Hidden Plate Extras Quick-Add -->
+              <div class="px-4 py-3 bg-slate-50 border-t border-slate-100">
+                <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Quick Hidden Extras</p>
+                <div id="hidden-extras-chips" class="flex flex-wrap gap-1.5"></div>
               </div>
 
               <!-- Live Dual Percentage Preview & Confirm -->
               <div class="p-4 border-t border-slate-200 bg-white space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <!-- (a) Plate Composition % -->
                   <div class="rounded-xl bg-indigo-50/60 border border-indigo-100 p-3">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[11px] font-bold text-indigo-900 uppercase">This Plate Composition %</span>
+                      <span class="text-[11px] font-bold text-indigo-900 uppercase">This Plate Split %</span>
                       <span id="plate-total-kcal" class="text-xs font-extrabold text-indigo-700">0 kcal</span>
                     </div>
                     <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden flex">
@@ -306,10 +306,9 @@
                     </div>
                   </div>
 
-                  <!-- (b) Projected Daily Target % -->
                   <div class="rounded-xl bg-emerald-50/60 border border-emerald-100 p-3">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[11px] font-bold text-emerald-900 uppercase">Projected Daily Target %</span>
+                      <span class="text-[11px] font-bold text-emerald-900 uppercase">Projected Daily %</span>
                       <span id="projected-kcal-pct" class="text-xs font-extrabold text-emerald-700">0% of 1900</span>
                     </div>
                     <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] font-semibold">
@@ -329,7 +328,6 @@
                   </div>
                 </div>
 
-                <!-- Meal Type + Confirm Button -->
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                   <select id="meal-type-select" class="px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     <option value="Breakfast">🌅 Breakfast</option>
@@ -338,21 +336,92 @@
                     <option value="Dinner">🌙 Dinner</option>
                   </select>
                   <button id="btn-confirm-meal" class="flex-1 py-2.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
-                    Confirm &amp; Add to Day
+                    Confirm &amp; Log to Day
                   </button>
                 </div>
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: DAILY 100% DASHBOARD ==================== -->
+    <!-- ==================== TAB 2: SEPARATE CLEAN MANUAL PLATE ==================== -->
+    <section id="tab-manual" class="tab-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left: Clean Search + Short Regular Foods List (Zero Subheadings) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <div class="relative flex-1">
+              <input
+                type="text"
+                id="manual-search-input"
+                placeholder="Search regular foods or type any junk food / chocolate..."
+                class="w-full pl-9 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+              <button id="btn-clear-manual-search" class="hidden absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 text-xs font-bold px-1">✕</button>
+            </div>
+            <button id="btn-manual-ai-search" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition whitespace-nowrap">
+              ✨ Search Online
+            </button>
+          </div>
+
+          <!-- Flat Grid of Regular Foods (No Subheadings / No Category Tabs) -->
+          <div id="manual-food-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Right: Tap-to-Build "Your Manual Plate" Tray -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden lg:sticky lg:top-32">
+          <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm font-extrabold text-slate-900">Your Manual Plate</h2>
+              <span id="manual-plate-count" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">0</span>
+            </div>
+            <button id="btn-clear-manual-plate" class="hidden text-xs font-semibold text-slate-400 hover:text-rose-600 transition">
+              Clear
+            </button>
+          </div>
+
+          <!-- Plate Items -->
+          <div id="manual-plate-list" class="p-4 space-y-2.5 max-h-[360px] overflow-y-auto"></div>
+
+          <!-- Plate Totals & Confirm -->
+          <div id="manual-plate-footer" class="hidden p-4 border-t border-slate-200 bg-slate-50/70 space-y-3">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-600">Plate Total</span>
+              <span id="manual-plate-kcal" class="text-sm font-extrabold text-emerald-700">0 kcal</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden flex">
+              <div id="mp-bar-carbs" class="bg-indigo-500 h-full transition-all" style="width:0%"></div>
+              <div id="mp-bar-protein" class="bg-emerald-500 h-full transition-all" style="width:0%"></div>
+              <div id="mp-bar-fat" class="bg-amber-500 h-full transition-all" style="width:0%"></div>
+            </div>
+            <div id="manual-plate-macros" class="flex justify-between text-[11px] font-semibold text-slate-600">
+              <span>C: 0g</span><span>P: 0g</span><span>F: 0g</span>
+            </div>
+
+            <div class="flex items-center gap-2 pt-1">
+              <select id="manual-meal-type" class="px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="Breakfast">🌅 Breakfast</option>
+                <option value="Lunch" selected>☀️ Lunch</option>
+                <option value="Snack">☕ Snack</option>
+                <option value="Dinner">🌙 Dinner</option>
+              </select>
+              <button id="btn-log-manual-plate" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                Log Plate
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DAILY 100% DASHBOARD ==================== -->
     <section id="tab-dashboard" class="tab-panel hidden space-y-6">
 
-      <!-- Top Overall Score Banner -->
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-4">
           <div class="relative w-20 h-20 flex-shrink-0">
@@ -366,7 +435,7 @@
           </div>
           <div>
             <h2 class="text-lg font-extrabold text-slate-900">Overall Daily Nutrition Score</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Average 100% completion across all 5 macros &amp; 13 micronutrients (each capped at 100%).</p>
+            <p class="text-xs sm:text-sm text-slate-500">Average 100% completion across 5 macros &amp; 13 micronutrients (capped at 100%).</p>
             <div class="flex flex-wrap gap-2 mt-2">
               <span id="dash-macro-avg" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Macros: 0%</span>
               <span id="dash-micro-avg" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">Micros: 0%</span>
@@ -374,33 +443,35 @@
             </div>
           </div>
         </div>
-        <button onclick="switchTab('scan')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
-          + Scan Next Plate
-        </button>
+        <div class="flex gap-2 w-full sm:w-auto">
+          <button onclick="switchTab('scan')" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            + Scan
+          </button>
+          <button onclick="switchTab('manual')" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-bold transition">
+            + Manual
+          </button>
+        </div>
       </div>
 
-      <!-- Section A: Daily Target % (5 Macros) -->
+      <!-- Section A: 5 Macros -->
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="text-sm font-bold text-slate-900">Section A — Daily Target % (Macronutrients)</h3>
-            <p class="text-xs text-slate-500">Progress toward your 100% daily requirement (water excluded)</p>
-          </div>
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">Daily Target % — Macronutrients</h3>
+          <p class="text-xs text-slate-500">Progress toward your 100% daily requirement</p>
         </div>
         <div id="dash-macros-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
       </div>
 
-      <!-- Section B: Total Consumed Composition % -->
+      <!-- Section B: Consumed Composition % -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
           <div>
-            <h3 class="text-sm font-bold text-slate-900">Section B — Total Consumed Composition %</h3>
-            <p class="text-xs text-slate-500">100% macronutrient calorie split of all food consumed on this date</p>
+            <h3 class="text-sm font-bold text-slate-900">Total Consumed Composition %</h3>
+            <p class="text-xs text-slate-500">100% calorie split of all food consumed on this date</p>
           </div>
           <div class="flex flex-col sm:flex-row items-center gap-6">
-            <!-- SVG Donut -->
             <div class="relative w-36 h-36 flex-shrink-0">
-              <svg id="comp-donut-svg" class="w-36 h-36 -rotate-90" viewBox="0 0 36 36">
+              <svg class="w-36 h-36 -rotate-90" viewBox="0 0 36 36">
                 <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#E2E8F0" stroke-width="4"></circle>
                 <circle id="donut-carbs" cx="18" cy="18" r="15.9155" fill="none" stroke="#4F46E5" stroke-width="4" stroke-dasharray="0 100" stroke-dashoffset="0"></circle>
                 <circle id="donut-protein" cx="18" cy="18" r="15.9155" fill="none" stroke="#059669" stroke-width="4" stroke-dasharray="0 100" stroke-dashoffset="0"></circle>
@@ -411,7 +482,6 @@
                 <span class="text-[10px] font-semibold text-slate-500 uppercase">kcal</span>
               </div>
             </div>
-            <!-- Stacked Bar & Legend -->
             <div class="flex-1 w-full space-y-3">
               <div class="w-full h-4 rounded-full bg-slate-100 overflow-hidden flex">
                 <div id="comp-bar-carbs" class="bg-indigo-600 h-full transition-all duration-500" style="width:0%"></div>
@@ -439,75 +509,89 @@
           </div>
         </div>
 
-        <!-- Top Food Contributors Today -->
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
           <h3 class="text-sm font-bold text-slate-900">Top Food Contributors Today</h3>
-          <p class="text-xs text-slate-500 mb-3">Share of today's total calorie intake</p>
+          <p class="text-xs text-slate-500 mb-3">Share of today's total calories</p>
           <div id="top-contributors-list" class="space-y-2.5 flex-1">
             <p class="text-xs text-slate-400 italic">No foods logged for this date yet.</p>
           </div>
         </div>
       </div>
 
-      <!-- Section C: All 13 Micronutrients + Lowest Gaps Callout -->
+      <!-- Section C: 13 Micronutrients -->
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h3 class="text-sm font-bold text-slate-900">Section C — Daily Target % (All 13 Micronutrients)</h3>
-            <p class="text-xs text-slate-500">Sodium is tracked as a daily upper limit (rose alert above 100%)</p>
-          </div>
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">Daily Target % — All 13 Micronutrients</h3>
+          <p class="text-xs text-slate-500">Sodium is tracked as a daily upper limit (alert above 100%)</p>
         </div>
 
-        <!-- Lowest Gaps Today Callout -->
-        <div id="lowest-gaps-box" class="rounded-xl bg-amber-50 border border-amber-200 p-4">
-          <h4 class="text-xs font-bold text-amber-900 uppercase tracking-wider mb-2">🎯 Lowest Gaps Today — Smart Andhra Food Suggestions</h4>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-4">
+          <h4 class="text-xs font-bold text-amber-900 uppercase tracking-wider mb-2">🎯 Lowest Gaps Today</h4>
           <div id="lowest-gaps-list" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs"></div>
         </div>
 
-        <!-- 13 Micronutrients Grid -->
         <div id="dash-micros-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: HISTORY & MEAL LOG ==================== -->
+    <!-- ==================== TAB 4: HISTORY & MEAL LOG ==================== -->
     <section id="tab-history" class="tab-panel hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left: Meals for Selected Date -->
         <div class="lg:col-span-8 space-y-4">
           <div class="flex items-center justify-between">
             <div>
               <h2 class="text-base font-extrabold text-slate-900">Meals Logged for <span id="history-date-label" class="text-emerald-600"></span></h2>
-              <p class="text-xs text-slate-500">Edit grams inline or delete items — totals recalculate and auto-save immediately</p>
+              <p class="text-xs text-slate-500">Edit grams inline or delete items — changes auto-save immediately</p>
             </div>
-            <button onclick="switchTab('scan')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-              + Add Meal
+            <button onclick="switchTab('manual')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+              + Add Food
             </button>
           </div>
           <div id="history-meals-list" class="space-y-3"></div>
         </div>
 
-        <!-- Right: Past Days History Strip -->
         <div class="lg:col-span-4 space-y-3">
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
             <h3 class="text-sm font-bold text-slate-900">Saved Days History</h3>
-            <p class="text-xs text-slate-500 mb-3">Click any date to inspect its full 100% dashboard</p>
+            <p class="text-xs text-slate-500 mb-3">Tap any date to inspect its full 100% dashboard</p>
             <div id="past-days-list" class="space-y-2 max-h-[520px] overflow-y-auto pr-1"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 4: TARGETS & PROFILE ==================== -->
+    <!-- ==================== TAB 5: TARGETS & API KEY ==================== -->
     <section id="tab-targets" class="tab-panel hidden space-y-6">
+
+      <!-- Gemini API Key Settings -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">Online AI Key (Gemini API)</h2>
+            <p class="text-xs text-slate-500">Enables online camera scanning and online food/chocolate search. Stored locally only on this device.</p>
+          </div>
+          <span id="settings-key-status" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Not Set</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="password" id="settings-api-key" placeholder="Paste Gemini API key (AIzaSy...)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <button id="btn-save-settings-key" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+            Save Key
+          </button>
+          <button id="btn-clear-settings-key" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 text-xs font-bold transition">
+            Remove
+          </button>
+        </div>
+      </div>
+
       <!-- Profile & BMR/TDEE Calculator -->
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-extrabold text-slate-900">Personal Profile &amp; 100% Baseline Calculator</h2>
-            <p class="text-xs text-slate-500">Default: 21F, 58 kg, 5'7" (170.2 cm), Mild Workout, Bank Exam Prep Student &bull; No Allergies</p>
+            <p class="text-xs text-slate-500">Default: 21F, 58 kg, 5'7" (170.2 cm), Mild Workout</p>
           </div>
           <button id="btn-reset-defaults" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-            Reset to 21F / 58kg Defaults
+            Reset Defaults
           </button>
         </div>
 
@@ -545,12 +629,12 @@
         </div>
       </div>
 
-      <!-- Editable Macro & Micro Targets -->
+      <!-- Editable Targets -->
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
         <div class="flex items-center justify-between">
           <div>
-            <h3 class="text-sm font-bold text-slate-900">Editable Daily 100% Targets (Macros &amp; 13 Micros)</h3>
-            <p class="text-xs text-slate-500">Changes immediately update all percentage bars across the app</p>
+            <h3 class="text-sm font-bold text-slate-900">Editable Daily 100% Targets</h3>
+            <p class="text-xs text-slate-500">Updates all percentage bars across the app immediately</p>
           </div>
           <button id="btn-save-targets" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
             Save Targets
@@ -571,67 +655,65 @@
 
   </main>
 
-  <!-- Mobile Bottom Navigation Bar -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 grid grid-cols-4 px-2 py-1.5 shadow-lg">
-    <button data-tab="scan" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold">
+  <!-- Mobile Bottom Navigation Bar (5 Clean Tabs) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 grid grid-cols-5 px-1 py-1.5 shadow-lg">
+    <button data-tab="scan" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold">
       <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
       Scan
     </button>
-    <button data-tab="dashboard" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold">
-      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
-      Daily 100%
+    <button data-tab="manual" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+      Manual
     </button>
-    <button data-tab="history" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold">
+    <button data-tab="dashboard" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+      Daily
+    </button>
+    <button data-tab="history" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold">
       <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
       History
     </button>
-    <button data-tab="targets" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold">
+    <button data-tab="targets" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold">
       <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
       Targets
     </button>
   </nav>
 
-  <!-- Application Script (ES Module with Firebase Firestore + Gemini API) -->
+  <!-- Application Script -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    // =========================================================================
+    // 1. CONSTANTS, NUTRIENT METADATA & DEFAULTS
+    // =========================================================================
+    const STORAGE_LOGS_KEY = "nutriplate_logs_v1";
+    const STORAGE_SETTINGS_KEY = "nutriplate_settings_v1";
+    const STORAGE_API_KEY = "nutriplate_gemini_api_key";
 
-    // =========================================================================
-    // 1. CONSTANTS, NUTRIENT METADATA & DEFAULT 21F / 58KG TARGETS
-    // =========================================================================
     const NUTRIENT_META = {
-      kcal:    { label: "Calories",      unit: "kcal", type: "macro", color: "emerald" },
-      carbs:   { label: "Carbs",         unit: "g",    type: "macro", color: "indigo" },
-      protein: { label: "Protein",       unit: "g",    type: "macro", color: "emerald" },
-      fat:     { label: "Total Fat",     unit: "g",    type: "macro", color: "amber" },
-      fiber:   { label: "Dietary Fiber", unit: "g",    type: "macro", color: "teal" },
-      ca:      { label: "Calcium",       unit: "mg",   type: "micro", suggest: "Ragi Mudda, Fresh Curd, or Sesame Seeds" },
-      fe:      { label: "Iron",          unit: "mg",   type: "micro", suggest: "Gongura, Thotakura, Palak, or Dates" },
+      kcal:    { label: "Calories",      unit: "kcal", type: "macro" },
+      carbs:   { label: "Carbs",         unit: "g",    type: "macro" },
+      protein: { label: "Protein",       unit: "g",    type: "macro" },
+      fat:     { label: "Total Fat",     unit: "g",    type: "macro" },
+      fiber:   { label: "Dietary Fiber", unit: "g",    type: "macro" },
+      ca:      { label: "Calcium",       unit: "mg",   type: "micro", suggest: "Fresh Curd, Milk, or Sesame Seeds" },
+      fe:      { label: "Iron",          unit: "mg",   type: "micro", suggest: "Gongura, Palak, or Dates" },
       k:       { label: "Potassium",     unit: "mg",   type: "micro", suggest: "Banana, Coconut Water, or Sweet Potato" },
       mg:      { label: "Magnesium",     unit: "mg",   type: "micro", suggest: "Pumpkin Seeds, Almonds, or Palak" },
-      zn:      { label: "Zinc",          unit: "mg",   type: "micro", suggest: "Pumpkin Seeds, Chickpeas, or Chicken Curry" },
+      zn:      { label: "Zinc",          unit: "mg",   type: "micro", suggest: "Pumpkin Seeds, Chickpeas, or Chicken" },
       na:      { label: "Sodium",        unit: "mg",   type: "micro", isLimit: true, suggest: "Keep below 2,300 mg upper limit" },
-      vitA:    { label: "Vitamin A",     unit: "mcg",  type: "micro", suggest: "Carrot Porutu, Papaya, or Thotakura" },
-      vitC:    { label: "Vitamin C",     unit: "mg",   type: "micro", suggest: "Amla (Usirikaya), Guava, or Orange" },
+      vitA:    { label: "Vitamin A",     unit: "mcg",  type: "micro", suggest: "Carrot, Papaya, or Leafy Greens" },
+      vitC:    { label: "Vitamin C",     unit: "mg",   type: "micro", suggest: "Amla, Guava, or Orange" },
       vitD:    { label: "Vitamin D",     unit: "mcg",  type: "micro", suggest: "Boiled Eggs, Fish Curry, or Mushrooms" },
-      vitE:    { label: "Vitamin E",     unit: "mg",   type: "micro", suggest: "Almonds, Sunflower Seeds, or Groundnut Oil" },
-      vitB6:   { label: "Vitamin B6",    unit: "mg",   type: "micro", suggest: "Banana, Chicken Breast, or Chickpeas" },
+      vitE:    { label: "Vitamin E",     unit: "mg",   type: "micro", suggest: "Almonds or Sunflower Seeds" },
+      vitB6:   { label: "Vitamin B6",    unit: "mg",   type: "micro", suggest: "Banana, Chicken, or Chickpeas" },
       folate:  { label: "Folate (B9)",   unit: "mcg",  type: "micro", suggest: "Toor Dal, Moong Dal, or Palak" },
-      vitB12:  { label: "Vitamin B12",   unit: "mcg",  type: "micro", suggest: "Fresh Curd, Milk, Boiled Eggs, or Fish" }
+      vitB12:  { label: "Vitamin B12",   unit: "mcg",  type: "micro", suggest: "Curd, Milk, Boiled Eggs, or Fish" }
     };
 
     const MACRO_KEYS = ["kcal", "carbs", "protein", "fat", "fiber"];
     const MICRO_KEYS = ["ca", "fe", "k", "mg", "zn", "na", "vitA", "vitC", "vitD", "vitE", "vitB6", "folate", "vitB12"];
     const ALL_KEYS = [...MACRO_KEYS, ...MICRO_KEYS];
 
-    const DEFAULT_PROFILE = {
-      age: 21,
-      weight: 58,
-      height: 170.2,
-      activity: 1.375
-    };
-
+    const DEFAULT_PROFILE = { age: 21, weight: 58, height: 170.2, activity: 1.375 };
     const DEFAULT_TARGETS = {
       kcal: 1900, carbs: 255, protein: 75, fat: 64, fiber: 27,
       ca: 1000, fe: 18, k: 2600, mg: 310, zn: 8, na: 2300,
@@ -639,184 +721,82 @@
     };
 
     // =========================================================================
-    // 2. COMPLETE PRELOADED FOOD DATABASE (122 FOODS — PER 100G VALUES)
-    // Tuple format: [name, category, servingGrams, servingLabel,
+    // 2. SHORT, FOCUSED REGULAR FOODS LIST FOR MANUAL PLATE (14 ITEMS ONLY)
+    // Format: [name, servingGrams, servingLabel,
     //   kcal, carbs, protein, fat, fiber, ca, fe, k, mg, zn, na, vitA, vitC, vitD, vitE, vitB6, folate, vitB12]
     // =========================================================================
-    const RAW_FOODS = [
-      // Breakfast & Tiffins (11)
-      ["Idli", "Breakfast & Tiffins", 120, "3 medium idlis", 146, 30.2, 4.5, 0.5, 1.2, 22, 0.8, 85, 18, 0.4, 210, 0, 0, 0, 0.1, 0.05, 18, 0],
-      ["Plain Dosa", "Breakfast & Tiffins", 100, "1 crisp dosa", 184, 31.5, 4.6, 4.4, 1.1, 20, 0.9, 95, 20, 0.4, 260, 2, 0, 0, 0.5, 0.05, 16, 0],
-      ["Pesarattu", "Breakfast & Tiffins", 120, "1 pesarattu", 168, 24.5, 7.8, 4.2, 3.8, 35, 1.8, 240, 48, 0.9, 250, 18, 4, 0, 0.6, 0.14, 75, 0],
-      ["Godhuma (Wheat) Rava Upma", "Breakfast & Tiffins", 180, "1 bowl", 148, 25.0, 4.4, 3.6, 3.2, 24, 1.4, 150, 38, 0.8, 290, 15, 3, 0, 0.5, 0.1, 22, 0],
-      ["White Rava Upma", "Breakfast & Tiffins", 180, "1 bowl", 156, 26.8, 3.8, 3.8, 1.4, 18, 0.9, 110, 22, 0.4, 300, 12, 3, 0, 0.5, 0.06, 15, 0],
-      ["Chapati / Pulka", "Breakfast & Tiffins", 70, "2 pulkas", 264, 52.0, 9.2, 2.2, 6.8, 32, 3.1, 240, 82, 1.8, 220, 2, 0, 0, 0.4, 0.18, 28, 0],
-      ["Homemade Vegetable Sandwich (brown/multigrain bread)", "Breakfast & Tiffins", 140, "1 sandwich", 195, 29.5, 6.8, 5.4, 4.2, 65, 1.8, 210, 45, 0.9, 340, 65, 12, 0, 0.9, 0.14, 36, 0.1],
-      ["Fermented Buttermilk Attu with Onions (Majiga Dosa / Pullochu)", "Breakfast & Tiffins", 120, "1 attu", 162, 27.5, 4.8, 3.5, 1.3, 45, 0.8, 130, 20, 0.4, 270, 12, 3, 0.1, 0.4, 0.06, 18, 0.15],
-      ["Omelette", "Breakfast & Tiffins", 110, "2-egg omelette", 178, 1.8, 11.4, 13.8, 0.2, 52, 1.7, 145, 14, 1.1, 310, 155, 2, 1.8, 1.4, 0.15, 42, 0.9],
-      ["Boiled Eggs", "Breakfast & Tiffins", 100, "2 boiled eggs", 155, 1.1, 12.6, 10.6, 0, 50, 1.2, 126, 10, 1.0, 124, 149, 0, 2.2, 1.0, 0.12, 44, 1.1],
-      ["Egg Sandwich (Homemade)", "Breakfast & Tiffins", 150, "1 sandwich", 224, 24.5, 11.2, 8.8, 3.0, 68, 1.9, 180, 35, 1.1, 360, 95, 4, 1.0, 1.1, 0.15, 40, 0.6],
-
-      // Rice, Grains & Millets (7)
-      ["Steamed White Rice", "Rice, Grains & Millets", 180, "1.25 cups cooked", 130, 28.2, 2.7, 0.3, 0.4, 10, 0.2, 35, 12, 0.5, 5, 0, 0, 0, 0.04, 0.09, 3, 0],
-      ["Brown Rice", "Rice, Grains & Millets", 180, "1.25 cups cooked", 112, 23.5, 2.6, 0.9, 1.8, 10, 0.5, 79, 44, 0.6, 5, 0, 0, 0, 0.1, 0.15, 4, 0],
-      ["Ragi Mudda / Ragi Sangati", "Rice, Grains & Millets", 200, "1 medium ball", 118, 25.0, 2.8, 0.5, 3.6, 115, 1.6, 140, 46, 0.8, 15, 2, 0, 0, 0.1, 0.12, 14, 0],
-      ["Bagara Rice (low-oil homemade)", "Rice, Grains & Millets", 200, "1.25 cups", 158, 27.5, 3.0, 3.8, 1.0, 18, 0.6, 75, 18, 0.5, 260, 12, 2, 0, 0.5, 0.09, 10, 0],
-      ["Vegetable Pulao", "Rice, Grains & Millets", 220, "1.5 cups", 148, 25.2, 3.4, 3.6, 2.2, 26, 0.9, 145, 24, 0.6, 280, 95, 8, 0, 0.6, 0.12, 22, 0],
-      ["Rice with Pappu / Dal", "Rice, Grains & Millets", 280, "1 full bowl", 128, 23.2, 4.4, 1.8, 2.1, 22, 1.0, 145, 28, 0.6, 210, 18, 4, 0, 0.3, 0.1, 42, 0],
-      ["Rice with Vegetable Curry", "Rice, Grains & Millets", 280, "1 full bowl", 122, 22.8, 2.9, 2.2, 2.0, 25, 0.8, 165, 24, 0.5, 220, 45, 8, 0, 0.4, 0.11, 18, 0],
-
-      // Dals, Legumes & Plant Protein (11)
-      ["Andhra Tomato Pappu", "Dals, Legumes & Plant Protein", 150, "1 katori", 112, 15.8, 5.6, 2.8, 3.4, 32, 1.6, 260, 36, 0.8, 280, 45, 10, 0, 0.6, 0.12, 78, 0],
-      ["Toor Dal", "Dals, Legumes & Plant Protein", 150, "1 katori", 118, 17.5, 6.4, 2.4, 3.8, 34, 1.7, 275, 38, 0.9, 240, 18, 2, 0, 0.5, 0.11, 88, 0],
-      ["Moong Dal", "Dals, Legumes & Plant Protein", 150, "1 katori", 106, 15.8, 6.8, 1.8, 3.6, 28, 1.5, 266, 42, 0.8, 220, 12, 2, 0, 0.4, 0.1, 95, 0],
-      ["Masoor Dal", "Dals, Legumes & Plant Protein", 150, "1 katori", 114, 16.8, 7.2, 2.0, 4.0, 25, 2.4, 280, 34, 1.0, 230, 10, 2, 0, 0.4, 0.14, 98, 0],
-      ["Chana Dal", "Dals, Legumes & Plant Protein", 150, "1 katori", 136, 19.5, 7.4, 3.2, 4.6, 38, 2.1, 250, 42, 1.1, 240, 14, 2, 0, 0.6, 0.14, 85, 0],
-      ["Whole Green Gram (Pesalu)", "Dals, Legumes & Plant Protein", 120, "1 katori cooked", 105, 19.1, 7.0, 0.4, 7.6, 27, 1.4, 266, 48, 0.8, 15, 2, 1, 0, 0.15, 0.07, 159, 0],
-      ["Chickpeas (Senagalu)", "Dals, Legumes & Plant Protein", 120, "1 katori cooked", 164, 27.4, 8.9, 2.6, 7.6, 49, 2.9, 291, 48, 1.5, 24, 1, 1.3, 0, 0.35, 0.14, 172, 0],
-      ["Soya Chunks (dry curry/meal maker)", "Dals, Legumes & Plant Protein", 120, "1 katori cooked", 148, 11.2, 16.5, 3.8, 4.2, 110, 4.2, 420, 75, 1.6, 290, 15, 4, 0, 0.7, 0.18, 65, 0],
-      ["Paneer (fresh)", "Dals, Legumes & Plant Protein", 80, "4-5 cubes", 265, 3.6, 18.3, 20.8, 0, 480, 0.2, 100, 24, 2.6, 18, 185, 0, 0.3, 0.5, 0.08, 18, 0.8],
-      ["Mushrooms", "Dals, Legumes & Plant Protein", 100, "1 katori curry", 72, 4.8, 3.4, 4.4, 1.4, 12, 0.7, 318, 12, 0.6, 240, 10, 3, 2.8, 0.6, 0.11, 18, 0.04],
-      ["Green Peas", "Dals, Legumes & Plant Protein", 100, "1 katori", 84, 14.5, 5.4, 0.4, 5.5, 27, 1.5, 244, 33, 1.2, 5, 38, 14, 0, 0.13, 0.17, 65, 0],
-
-      // Non-Veg Proteins & Andhra Extras (15)
-      ["Andhra Chicken Curry", "Non-Veg & Andhra Extras", 150, "1 katori (3-4 pcs)", 175, 4.5, 17.8, 9.5, 0.9, 24, 1.3, 260, 26, 1.6, 390, 42, 5, 0.2, 1.2, 0.38, 12, 0.35],
-      ["Chicken Fry", "Non-Veg & Andhra Extras", 120, "1 small plate", 228, 5.2, 21.5, 13.4, 0.8, 22, 1.4, 290, 28, 1.8, 440, 35, 4, 0.2, 1.5, 0.42, 10, 0.35],
-      ["Grilled/Boiled Chicken Breast", "Non-Veg & Andhra Extras", 120, "1 breast piece", 165, 0, 31.0, 3.6, 0, 15, 1.0, 256, 29, 1.0, 74, 6, 0, 0.1, 0.3, 0.6, 4, 0.3],
-      ["Andhra Fish Curry (Chepala Pulusu)", "Non-Veg & Andhra Extras", 150, "2 pieces + gravy", 146, 4.8, 16.2, 6.8, 0.8, 42, 1.1, 310, 32, 0.7, 380, 48, 6, 6.5, 1.1, 0.32, 16, 2.4],
-      ["Prawns Curry / Fry", "Non-Veg & Andhra Extras", 120, "1 katori", 154, 3.6, 18.5, 7.2, 0.6, 68, 1.8, 240, 36, 1.4, 410, 54, 4, 0.2, 1.3, 0.2, 20, 1.3],
-      ["Mutton Curry", "Non-Veg & Andhra Extras", 150, "1 katori", 215, 4.2, 17.5, 14.2, 0.8, 26, 2.4, 285, 24, 3.6, 400, 28, 4, 0.1, 0.9, 0.22, 14, 2.2],
-      ["Egg Curry / Bhurji", "Non-Veg & Andhra Extras", 140, "1 katori (2 eggs)", 168, 4.8, 10.6, 11.8, 1.0, 48, 1.6, 190, 16, 1.0, 340, 130, 8, 1.6, 1.3, 0.15, 38, 0.8],
-      ["Sambar", "Non-Veg & Andhra Extras", 150, "1 katori", 68, 10.2, 3.2, 1.6, 2.4, 32, 1.1, 210, 24, 0.4, 310, 48, 9, 0, 0.3, 0.08, 34, 0],
-      ["Rasam / Charu", "Non-Veg & Andhra Extras", 150, "1 katori", 32, 5.4, 1.0, 0.8, 0.8, 18, 0.6, 145, 12, 0.2, 320, 22, 8, 0, 0.2, 0.05, 12, 0],
-      ["Coconut Chutney", "Non-Veg & Andhra Extras", 30, "2 tbsp", 185, 8.2, 3.4, 15.6, 4.5, 20, 1.4, 210, 28, 0.7, 290, 4, 4, 0, 0.5, 0.06, 24, 0],
-      ["Peanut (Palli) Chutney", "Non-Veg & Andhra Extras", 30, "2 tbsp", 268, 11.4, 10.8, 20.6, 3.8, 36, 1.6, 295, 68, 1.3, 310, 6, 3, 0, 2.8, 0.14, 72, 0],
-      ["Tomato Chutney", "Non-Veg & Andhra Extras", 30, "2 tbsp", 96, 9.8, 2.0, 5.4, 1.8, 22, 0.8, 240, 18, 0.3, 380, 58, 14, 0, 0.9, 0.09, 18, 0],
-      ["Desi Ghee", "Non-Veg & Andhra Extras", 5, "1 tsp", 900, 0, 0, 99.5, 0, 4, 0, 5, 0, 0, 2, 840, 0, 0.7, 2.8, 0, 0, 0],
-      ["Andhra Avakaya Pickle", "Non-Veg & Andhra Extras", 10, "1 tsp", 215, 12.0, 2.8, 17.5, 3.2, 48, 2.2, 180, 24, 0.5, 2400, 85, 8, 0, 2.4, 0.08, 14, 0],
-      ["Kandi Podi / Karivepaku Podi", "Non-Veg & Andhra Extras", 10, "1 tsp", 365, 54.0, 21.0, 6.8, 12.0, 125, 4.8, 680, 95, 2.2, 820, 42, 4, 0, 1.0, 0.25, 140, 0],
-
-      // Leafy Greens & Fresh Herbs (8)
-      ["Coriander (Kothimeera)", "Leafy Greens & Herbs", 15, "2 tbsp chopped", 23, 3.7, 2.1, 0.5, 2.8, 67, 1.8, 521, 26, 0.5, 46, 337, 27, 0, 2.5, 0.15, 62, 0],
-      ["Gongura (sorrel leaves)", "Leafy Greens & Herbs", 100, "1 katori curry/pappu", 88, 7.2, 3.4, 5.2, 3.8, 115, 3.6, 310, 45, 0.7, 290, 280, 28, 0, 1.2, 0.14, 85, 0],
-      ["Thotakura (amaranth leaves)", "Leafy Greens & Herbs", 100, "1 katori curry", 78, 6.5, 3.6, 4.2, 3.2, 215, 3.5, 420, 55, 0.9, 240, 292, 32, 0, 1.1, 0.18, 75, 0],
-      ["Palak (spinach)", "Leafy Greens & Herbs", 100, "1 katori curry", 74, 5.4, 3.2, 4.4, 2.6, 99, 2.7, 466, 79, 0.5, 250, 469, 18, 0, 2.0, 0.2, 146, 0],
-      ["Bachalikura (Malabar spinach)", "Leafy Greens & Herbs", 100, "1 katori curry", 68, 5.2, 2.4, 4.2, 2.4, 109, 2.2, 410, 65, 0.4, 240, 380, 42, 0, 1.4, 0.22, 120, 0],
-      ["Menthikura (fenugreek leaves)", "Leafy Greens & Herbs", 100, "1 katori curry", 86, 7.8, 4.4, 4.2, 3.8, 160, 3.8, 360, 48, 0.8, 250, 240, 26, 0, 1.2, 0.16, 72, 0],
-      ["Curry Leaves (fresh/podi)", "Leafy Greens & Herbs", 10, "1 tbsp / podi", 108, 18.7, 6.1, 1.0, 6.4, 659, 0.9, 510, 44, 0.2, 15, 390, 4, 0, 1.0, 0.1, 93, 0],
-      ["Ponagantikura", "Leafy Greens & Herbs", 100, "1 katori curry", 82, 7.5, 3.8, 4.2, 3.5, 195, 3.2, 380, 52, 0.7, 240, 310, 24, 0, 1.1, 0.15, 78, 0],
-
-      // Vegetables & Curries / Kuralu (17)
-      ["Drumstick (Munakkaya)", "Vegetables & Curries", 100, "1 katori curry", 76, 8.5, 2.4, 3.6, 3.2, 38, 1.2, 259, 45, 0.4, 240, 24, 48, 0, 0.8, 0.12, 44, 0],
-      ["Beerakaya (ridge gourd)", "Vegetables & Curries", 120, "1 katori curry", 62, 6.8, 1.4, 3.2, 2.0, 22, 0.6, 175, 18, 0.3, 220, 22, 8, 0, 0.6, 0.06, 16, 0],
-      ["Anapakaya / Sorakaya (bottle gourd)", "Vegetables & Curries", 120, "1 katori curry", 58, 6.4, 1.2, 3.0, 1.8, 26, 0.5, 160, 14, 0.5, 220, 14, 8, 0, 0.6, 0.05, 12, 0],
-      ["Dosakaya (yellow cucumber)", "Vegetables & Curries", 120, "1 katori curry/pappu", 66, 7.2, 2.0, 3.2, 1.8, 24, 0.8, 185, 20, 0.4, 230, 26, 10, 0, 0.6, 0.07, 24, 0],
-      ["Kakarakaya (bitter gourd)", "Vegetables & Curries", 100, "1 katori fry/curry", 94, 7.4, 1.8, 6.4, 2.8, 24, 0.9, 296, 22, 0.8, 260, 28, 36, 0, 1.2, 0.06, 52, 0],
-      ["Tomato Curry", "Vegetables & Curries", 120, "1 katori", 78, 7.6, 1.6, 4.6, 1.8, 18, 0.7, 255, 16, 0.3, 270, 58, 16, 0, 1.1, 0.09, 20, 0],
-      ["Potato Porutu", "Vegetables & Curries", 120, "1 katori", 132, 19.5, 2.2, 5.0, 2.2, 16, 0.8, 385, 24, 0.4, 260, 8, 12, 0, 0.9, 0.25, 18, 0],
-      ["Carrot Porutu / Curry", "Vegetables & Curries", 120, "1 katori", 88, 10.6, 1.4, 4.4, 2.8, 34, 0.6, 290, 16, 0.3, 240, 680, 6, 0, 1.2, 0.14, 20, 0],
-      ["French Beans", "Vegetables & Curries", 120, "1 katori curry", 74, 7.8, 2.0, 3.8, 3.2, 38, 1.0, 210, 25, 0.3, 230, 35, 11, 0, 0.9, 0.08, 33, 0],
-      ["Beetroot", "Vegetables & Curries", 120, "1 katori curry", 86, 10.8, 1.8, 3.8, 2.8, 20, 0.9, 315, 24, 0.4, 240, 4, 5, 0, 0.8, 0.07, 88, 0],
-      ["Capsicum", "Vegetables & Curries", 100, "1 katori curry", 74, 6.8, 1.4, 4.6, 2.0, 14, 0.6, 195, 14, 0.3, 230, 65, 78, 0, 1.3, 0.24, 24, 0],
-      ["Cabbage", "Vegetables & Curries", 120, "1 katori curry", 68, 6.8, 1.6, 3.8, 2.5, 42, 0.6, 185, 14, 0.2, 230, 10, 26, 0, 0.8, 0.12, 40, 0],
-      ["Cauliflower", "Vegetables & Curries", 120, "1 katori curry", 74, 6.4, 2.2, 4.4, 2.4, 24, 0.6, 265, 16, 0.3, 240, 4, 38, 0, 0.8, 0.18, 52, 0],
-      ["Bendakaya (okra)", "Vegetables & Curries", 120, "1 katori fry/curry", 92, 8.2, 2.2, 5.6, 3.2, 82, 0.8, 280, 52, 0.6, 250, 36, 18, 0, 1.2, 0.21, 56, 0],
-      ["Dondakaya (tindora)", "Vegetables & Curries", 120, "1 katori fry/curry", 86, 6.4, 1.6, 6.0, 2.4, 38, 1.2, 180, 18, 0.3, 250, 28, 16, 0, 1.1, 0.08, 18, 0],
-      ["Aratikaya (raw banana curry)", "Vegetables & Curries", 120, "1 katori", 124, 20.5, 1.6, 4.2, 2.6, 16, 0.7, 360, 32, 0.3, 240, 24, 12, 0, 0.8, 0.28, 22, 0],
-      ["Sweet Potato (Chilagada Dumpa)", "Vegetables & Curries", 150, "1 medium boiled", 86, 20.1, 1.6, 0.1, 3.0, 30, 0.6, 337, 25, 0.3, 55, 709, 2.4, 0, 0.26, 0.21, 11, 0],
-
-      // Andhra & Common Fruits (17)
-      ["Banana (arati pandu)", "Andhra & Common Fruits", 110, "1 medium banana", 89, 22.8, 1.1, 0.3, 2.6, 5, 0.3, 358, 27, 0.15, 1, 3, 8.7, 0, 0.1, 0.37, 20, 0],
-      ["Guava (jama pandu)", "Andhra & Common Fruits", 120, "1 medium guava", 68, 14.3, 2.6, 1.0, 5.4, 18, 0.3, 417, 22, 0.23, 2, 31, 228, 0, 0.73, 0.11, 49, 0],
-      ["Amla (usirikaya)", "Andhra & Common Fruits", 40, "2 medium amlas", 44, 10.2, 0.9, 0.6, 4.3, 25, 0.3, 198, 10, 0.12, 1, 15, 445, 0, 0.37, 0.08, 6, 0],
-      ["Papaya (boppayi)", "Andhra & Common Fruits", 150, "1 bowl cubes", 43, 10.8, 0.5, 0.3, 1.7, 20, 0.25, 182, 21, 0.08, 8, 47, 61, 0, 0.3, 0.04, 37, 0],
-      ["Pomegranate (danimma)", "Andhra & Common Fruits", 120, "1 small bowl", 83, 18.7, 1.7, 1.2, 4.0, 10, 0.3, 236, 12, 0.35, 3, 0, 10.2, 0, 0.6, 0.08, 38, 0],
-      ["Sweet Lime (mosambi)", "Andhra & Common Fruits", 130, "1 medium fruit", 43, 9.3, 0.8, 0.3, 0.5, 40, 0.7, 490, 10, 0.1, 2, 10, 50, 0, 0.2, 0.06, 20, 0],
-      ["Orange (kamala)", "Andhra & Common Fruits", 130, "1 medium orange", 47, 11.8, 0.9, 0.1, 2.4, 40, 0.1, 181, 10, 0.07, 0, 11, 53.2, 0, 0.18, 0.06, 30, 0],
-      ["Lemon (nimma)", "Andhra & Common Fruits", 20, "half lemon juice", 29, 9.3, 1.1, 0.3, 2.8, 26, 0.6, 138, 8, 0.06, 2, 1, 53, 0, 0.15, 0.08, 11, 0],
-      ["Sapota (chiku)", "Andhra & Common Fruits", 100, "1 medium chiku", 83, 20.0, 0.4, 1.1, 5.3, 21, 0.8, 193, 12, 0.1, 12, 3, 14.7, 0, 0.1, 0.04, 14, 0],
-      ["Custard Apple (seethaphal)", "Andhra & Common Fruits", 120, "1 medium fruit", 94, 23.6, 2.1, 0.3, 4.4, 24, 0.6, 247, 21, 0.1, 9, 1, 36.3, 0, 0.1, 0.2, 14, 0],
-      ["Mango (mamidi pandu)", "Andhra & Common Fruits", 150, "1 bowl slices", 60, 15.0, 0.8, 0.4, 1.6, 11, 0.16, 168, 10, 0.09, 1, 54, 36.4, 0, 0.9, 0.12, 43, 0],
-      ["Watermelon (pucha kaya)", "Andhra & Common Fruits", 200, "1 large bowl", 30, 7.6, 0.6, 0.15, 0.4, 7, 0.24, 112, 10, 0.1, 1, 28, 8.1, 0, 0.05, 0.05, 3, 0],
-      ["Muskmelon (kharbhooja)", "Andhra & Common Fruits", 180, "1 bowl", 34, 8.2, 0.8, 0.2, 0.9, 9, 0.2, 267, 12, 0.18, 16, 169, 36.7, 0, 0.05, 0.07, 21, 0],
-      ["Grapes (draksha)", "Andhra & Common Fruits", 100, "1 cup", 69, 18.1, 0.7, 0.16, 0.9, 10, 0.36, 191, 7, 0.07, 2, 3, 3.2, 0, 0.19, 0.09, 2, 0],
-      ["Apple", "Andhra & Common Fruits", 150, "1 medium apple", 52, 13.8, 0.3, 0.2, 2.4, 6, 0.12, 107, 5, 0.04, 1, 3, 4.6, 0, 0.18, 0.04, 3, 0],
-      ["Dried Figs (anjeer)", "Andhra & Common Fruits", 30, "2 dried figs", 249, 63.9, 3.3, 0.9, 9.8, 162, 2.0, 680, 68, 0.55, 10, 1, 1.2, 0, 0.35, 0.11, 9, 0],
-      ["Dates (kharjoora)", "Andhra & Common Fruits", 30, "3 dates", 282, 75.0, 2.5, 0.4, 8.0, 39, 1.0, 656, 43, 0.29, 2, 1, 0.4, 0, 0.05, 0.17, 19, 0],
-
-      // Seeds & Healthy Treats (8)
-      ["Sesame Seeds (nuvvulu/podi)", "Seeds & Healthy Treats", 15, "1 tbsp", 573, 23.4, 17.7, 49.7, 11.8, 975, 14.6, 468, 351, 7.8, 11, 0, 0, 0, 0.25, 0.79, 97, 0],
-      ["Pumpkin Seeds", "Seeds & Healthy Treats", 20, "1.5 tbsp", 559, 10.7, 30.2, 49.0, 6.0, 46, 8.8, 809, 592, 7.8, 7, 1, 1.9, 0, 2.18, 0.14, 58, 0],
-      ["Sunflower Seeds", "Seeds & Healthy Treats", 20, "1.5 tbsp", 584, 20.0, 20.8, 51.5, 8.6, 78, 5.2, 645, 325, 5.0, 9, 3, 1.4, 0, 35.2, 1.35, 227, 0],
-      ["Chia Seeds", "Seeds & Healthy Treats", 15, "1 tbsp", 486, 42.1, 16.5, 30.7, 34.4, 631, 7.7, 407, 335, 4.6, 16, 3, 1.6, 0, 0.5, 0.1, 49, 0],
-      ["Sabja Seeds", "Seeds & Healthy Treats", 10, "1 tbsp dry", 442, 48.0, 14.8, 13.8, 42.0, 520, 6.5, 380, 290, 3.2, 12, 2, 0, 0, 0.4, 0.08, 42, 0],
-      ["Flaxseeds", "Seeds & Healthy Treats", 15, "1 tbsp", 534, 28.9, 18.3, 42.2, 27.3, 255, 5.7, 813, 392, 4.3, 30, 0, 0.6, 0, 0.31, 0.47, 87, 0],
-      ["Cold-pressed Groundnut / Sesame Oil", "Seeds & Healthy Treats", 14, "1 tbsp", 884, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15.7, 0, 0, 0],
-      ["Dark Chocolate", "Seeds & Healthy Treats", 20, "2 squares", 598, 45.9, 7.8, 42.6, 10.9, 73, 11.9, 715, 228, 3.3, 20, 2, 0, 0, 0.59, 0.04, 10, 0.28],
-
-      // Nuts (4)
-      ["Roasted Peanuts (verusenagalu)", "Nuts", 30, "1 handful", 585, 21.5, 23.7, 49.7, 8.0, 54, 2.3, 658, 176, 3.3, 18, 0, 0, 0, 6.9, 0.26, 145, 0],
-      ["Almonds (badam)", "Nuts", 20, "15 almonds", 579, 21.6, 21.2, 49.9, 12.5, 269, 3.7, 733, 270, 3.1, 1, 0, 0, 0, 25.6, 0.14, 44, 0],
-      ["Walnuts (akhrot)", "Nuts", 20, "5 halves", 654, 13.7, 15.2, 65.2, 6.7, 98, 2.9, 441, 158, 3.1, 2, 1, 1.3, 0, 0.7, 0.54, 98, 0],
-      ["Cashews (kaju)", "Nuts", 20, "12 cashews", 553, 30.2, 18.2, 43.9, 3.3, 37, 6.7, 660, 292, 5.8, 12, 0, 0.5, 0, 0.9, 0.42, 25, 0],
-
-      // Dairy & Healthy Beverages (8)
-      ["Fresh Curd (perugu)", "Dairy & Beverages", 100, "1 small katori", 61, 4.7, 3.5, 3.3, 0, 121, 0.05, 155, 12, 0.59, 46, 27, 0.5, 0.1, 0.06, 0.03, 7, 0.37],
-      ["Plain Buttermilk (majjiga)", "Dairy & Beverages", 200, "1 glass", 24, 2.2, 1.5, 0.9, 0, 58, 0.03, 76, 6, 0.25, 55, 8, 0.2, 0, 0.02, 0.02, 3, 0.15],
-      ["Buffalo or Cow Milk", "Dairy & Beverages", 200, "1 glass", 76, 4.9, 3.5, 4.6, 0, 145, 0.06, 152, 14, 0.45, 45, 48, 0.5, 0.2, 0.1, 0.04, 6, 0.45],
-      ["Cheese", "Dairy & Beverages", 30, "1 slice / cube", 350, 2.2, 22.0, 28.0, 0, 720, 0.6, 98, 28, 3.1, 620, 265, 0, 0.6, 0.3, 0.07, 18, 0.9],
-      ["Plain Sabja Water", "Dairy & Beverages", 250, "1 glass", 18, 2.0, 0.6, 0.5, 1.7, 21, 0.3, 15, 12, 0.1, 4, 0, 0, 0, 0, 0, 2, 0],
-      ["Coconut Water (kobbari neellu)", "Dairy & Beverages", 240, "1 tender coconut", 19, 3.7, 0.7, 0.2, 1.1, 24, 0.29, 250, 25, 0.1, 105, 0, 2.4, 0, 0, 0.03, 3, 0],
-      ["Milk Tea", "Dairy & Beverages", 150, "1 cup", 44, 5.2, 1.5, 1.8, 0, 52, 0.05, 78, 8, 0.18, 18, 16, 0, 0.05, 0.04, 0.01, 3, 0.15],
-      ["Milk Coffee", "Dairy & Beverages", 150, "1 cup", 48, 5.5, 1.7, 2.0, 0, 58, 0.06, 95, 10, 0.2, 20, 18, 0, 0.05, 0.04, 0.01, 3, 0.18],
-
-      // Deep-Fried Andhra Snacks (10)
-      ["Puri with Potato Kurma", "Deep-Fried Andhra Snacks", 180, "2 puris + kurma", 245, 29.5, 4.8, 12.2, 2.6, 22, 1.4, 210, 28, 0.6, 360, 16, 7, 0, 2.1, 0.14, 18, 0],
-      ["Mysore Bonda", "Deep-Fried Andhra Snacks", 120, "3 bondas", 295, 34.0, 5.2, 15.5, 1.4, 28, 1.1, 115, 18, 0.4, 380, 8, 1, 0, 2.4, 0.05, 16, 0.05],
-      ["Punugulu", "Deep-Fried Andhra Snacks", 120, "6-8 pieces", 268, 32.5, 5.4, 13.0, 1.5, 24, 1.0, 110, 20, 0.4, 350, 4, 1, 0, 2.1, 0.06, 18, 0],
-      ["Mirchi Bajji", "Deep-Fried Andhra Snacks", 110, "2 bajjis", 252, 24.5, 6.4, 14.2, 3.2, 34, 1.9, 240, 36, 0.7, 410, 28, 22, 0, 2.4, 0.14, 48, 0],
-      ["Onion Pakoda", "Deep-Fried Andhra Snacks", 100, "1 small plate", 312, 29.0, 7.6, 18.4, 3.8, 38, 2.2, 265, 42, 0.9, 440, 12, 5, 0, 2.9, 0.16, 56, 0],
-      ["Samosa", "Deep-Fried Andhra Snacks", 100, "1 big / 2 small", 285, 31.5, 5.2, 15.4, 2.6, 22, 1.6, 225, 26, 0.6, 420, 12, 6, 0, 2.3, 0.14, 24, 0],
-      ["Gaare / Vada", "Deep-Fried Andhra Snacks", 100, "2 vadas", 282, 27.5, 8.8, 15.2, 4.2, 42, 2.4, 280, 48, 1.0, 360, 4, 1, 0, 2.5, 0.12, 68, 0],
-      ["Fermented Buttermilk Bajji (Majiga Mirchi/Bajji)", "Deep-Fried Andhra Snacks", 110, "3 pieces", 248, 25.0, 5.6, 14.0, 2.4, 44, 1.4, 190, 28, 0.5, 420, 20, 10, 0.05, 2.2, 0.1, 32, 0.08],
-      ["Onion Pakodi", "Deep-Fried Andhra Snacks", 100, "1 small plate", 318, 29.5, 7.4, 19.0, 3.6, 36, 2.1, 260, 40, 0.9, 450, 10, 4, 0, 3.0, 0.15, 54, 0],
-      ["Aratikaya Pakodi (raw plantain fritters)", "Deep-Fried Andhra Snacks", 100, "1 small plate", 276, 31.0, 4.8, 14.8, 2.8, 24, 1.4, 295, 32, 0.5, 390, 18, 6, 0, 2.3, 0.2, 34, 0],
-
-      // Sugary Beverages & Treats (6)
-      ["Andhra Sweets (pootharekulu/kaja/laddu/gulab jamun)", "Sugary Beverages & Treats", 60, "1 piece", 395, 62.0, 4.2, 14.5, 0.8, 42, 0.9, 95, 18, 0.4, 85, 65, 0, 0.1, 1.1, 0.04, 10, 0.15],
-      ["Cool Drinks / Soft Drinks", "Sugary Beverages & Treats", 250, "1 glass / can", 42, 10.6, 0, 0, 0, 2, 0, 2, 1, 0, 10, 0, 0, 0, 0, 0, 0, 0],
-      ["Sweetened Milk Tea", "Sugary Beverages & Treats", 150, "1 cup", 64, 10.2, 1.5, 1.8, 0, 50, 0.05, 75, 8, 0.16, 18, 16, 0, 0.05, 0.04, 0.01, 3, 0.14],
-      ["Filter Coffee with Excess Sugar", "Sugary Beverages & Treats", 150, "1 cup", 72, 11.4, 1.7, 2.1, 0, 56, 0.06, 92, 10, 0.18, 20, 18, 0, 0.05, 0.04, 0.01, 3, 0.16],
-      ["Milkshake", "Sugary Beverages & Treats", 250, "1 glass", 112, 18.2, 3.0, 3.1, 0.4, 105, 0.1, 160, 14, 0.35, 52, 35, 1, 0.15, 0.1, 0.04, 6, 0.32],
-      ["High Sugar Milkshakes or Juices", "Sugary Beverages & Treats", 250, "1 glass", 128, 23.5, 1.8, 2.8, 0.3, 72, 0.1, 130, 10, 0.2, 42, 24, 6, 0.1, 0.1, 0.04, 8, 0.2]
+    const RAW_REGULAR_FOODS = [
+      ["Boiled Eggs", 100, "2 eggs", 155, 1.1, 12.6, 10.6, 0, 50, 1.2, 126, 10, 1.0, 124, 149, 0, 2.2, 1.0, 0.12, 44, 1.1],
+      ["Omelette", 110, "2-egg omelette", 178, 1.8, 11.4, 13.8, 0.2, 52, 1.7, 145, 14, 1.1, 310, 155, 2, 1.8, 1.4, 0.15, 42, 0.9],
+      ["Steamed White Rice", 180, "1.25 cups", 130, 28.2, 2.7, 0.3, 0.4, 10, 0.2, 35, 12, 0.5, 5, 0, 0, 0, 0.04, 0.09, 3, 0],
+      ["Andhra Tomato Pappu", 150, "1 katori", 112, 15.8, 5.6, 2.8, 3.4, 32, 1.6, 260, 36, 0.8, 280, 45, 10, 0, 0.6, 0.12, 78, 0],
+      ["Toor Dal", 150, "1 katori", 118, 17.5, 6.4, 2.4, 3.8, 34, 1.7, 275, 38, 0.9, 240, 18, 2, 0, 0.5, 0.11, 88, 0],
+      ["Fresh Curd (Perugu)", 100, "1 katori", 61, 4.7, 3.5, 3.3, 0, 121, 0.05, 155, 12, 0.59, 46, 27, 0.5, 0.1, 0.06, 0.03, 7, 0.37],
+      ["Chapati / Pulka", 70, "2 pulkas", 264, 52.0, 9.2, 2.2, 6.8, 32, 3.1, 240, 82, 1.8, 220, 2, 0, 0, 0.4, 0.18, 28, 0],
+      ["Idli", 120, "3 idlis", 146, 30.2, 4.5, 0.5, 1.2, 22, 0.8, 85, 18, 0.4, 210, 0, 0, 0, 0.1, 0.05, 18, 0],
+      ["Plain Dosa", 100, "1 dosa", 184, 31.5, 4.6, 4.4, 1.1, 20, 0.9, 95, 20, 0.4, 260, 2, 0, 0, 0.5, 0.05, 16, 0],
+      ["Pesarattu", 120, "1 pesarattu", 168, 24.5, 7.8, 4.2, 3.8, 35, 1.8, 240, 48, 0.9, 250, 18, 4, 0, 0.6, 0.14, 75, 0],
+      ["Buffalo / Cow Milk", 200, "1 glass", 76, 4.9, 3.5, 4.6, 0, 145, 0.06, 152, 14, 0.45, 45, 48, 0.5, 0.2, 0.1, 0.04, 6, 0.45],
+      ["Andhra Chicken Curry", 150, "1 katori", 175, 4.5, 17.8, 9.5, 0.9, 24, 1.3, 260, 26, 1.6, 390, 42, 5, 0.2, 1.2, 0.38, 12, 0.35],
+      ["Banana", 110, "1 medium", 89, 22.8, 1.1, 0.3, 2.6, 5, 0.3, 358, 27, 0.15, 1, 3, 8.7, 0, 0.1, 0.37, 20, 0],
+      ["Almonds / Nuts", 20, "15 almonds", 579, 21.6, 21.2, 49.9, 12.5, 269, 3.7, 733, 270, 3.1, 1, 0, 0, 0, 25.6, 0.14, 44, 0]
     ];
 
-    const FOOD_DB = RAW_FOODS.map((r, idx) => ({
-      id: `food_${idx}`,
-      name: r[0],
-      category: r[1],
-      servingGrams: r[2],
-      servingLabel: r[3],
-      per100: {
-        kcal: r[4], carbs: r[5], protein: r[6], fat: r[7], fiber: r[8],
-        ca: r[9], fe: r[10], k: r[11], mg: r[12], zn: r[13], na: r[14],
-        vitA: r[15], vitC: r[16], vitD: r[17], vitE: r[18], vitB6: r[19], folate: r[20], vitB12: r[21]
-      }
-    }));
+    function toFoodObj(r, idx) {
+      return {
+        id: `reg_${idx}`,
+        name: r[0],
+        servingGrams: r[1],
+        servingLabel: r[2],
+        per100: {
+          kcal: r[3], carbs: r[4], protein: r[5], fat: r[6], fiber: r[7],
+          ca: r[8], fe: r[9], k: r[10], mg: r[11], zn: r[12], na: r[13],
+          vitA: r[14], vitC: r[15], vitD: r[16], vitE: r[17], vitB6: r[18], folate: r[19], vitB12: r[20]
+        }
+      };
+    }
 
+    const REGULAR_FOODS = RAW_REGULAR_FOODS.map(toFoodObj);
+
+    // Self-contained Hidden Extras for Scanned Plate
     const HIDDEN_EXTRAS = [
-      { label: "+1 tsp Ghee", foodName: "Desi Ghee", grams: 5 },
-      { label: "+1 tbsp Groundnut Oil", foodName: "Cold-pressed Groundnut / Sesame Oil", grams: 14 },
-      { label: "+2 tbsp Coconut Chutney", foodName: "Coconut Chutney", grams: 30 },
-      { label: "+2 tbsp Peanut Chutney", foodName: "Peanut (Palli) Chutney", grams: 30 },
-      { label: "+1 tsp Andhra Pickle", foodName: "Andhra Avakaya Pickle", grams: 10 },
-      { label: "+2 tbsp Fresh Curd", foodName: "Fresh Curd (perugu)", grams: 30 },
-      { label: "+1 tsp Kandi/Karivepaku Podi", foodName: "Kandi Podi / Karivepaku Podi", grams: 10 }
+      {
+        label: "+1 tsp Ghee", name: "Desi Ghee", grams: 5,
+        per100: { kcal: 900, carbs: 0, protein: 0, fat: 99.5, fiber: 0, ca: 4, fe: 0, k: 5, mg: 0, zn: 0, na: 2, vitA: 840, vitC: 0, vitD: 0.7, vitE: 2.8, vitB6: 0, folate: 0, vitB12: 0 }
+      },
+      {
+        label: "+1 tbsp Cooking Oil", name: "Groundnut / Cooking Oil", grams: 14,
+        per100: { kcal: 884, carbs: 0, protein: 0, fat: 100, fiber: 0, ca: 0, fe: 0, k: 0, mg: 0, zn: 0, na: 0, vitA: 0, vitC: 0, vitD: 0, vitE: 15.7, vitB6: 0, folate: 0, vitB12: 0 }
+      },
+      {
+        label: "+2 tbsp Chutney", name: "Peanut / Coconut Chutney", grams: 30,
+        per100: { kcal: 225, carbs: 9.8, protein: 7.0, fat: 18.0, fiber: 4.0, ca: 28, fe: 1.5, k: 250, mg: 48, zn: 1.0, na: 300, vitA: 5, vitC: 3.5, vitD: 0, vitE: 1.6, vitB6: 0.1, folate: 48, vitB12: 0 }
+      },
+      {
+        label: "+1 tsp Pickle", name: "Andhra Avakaya Pickle", grams: 10,
+        per100: { kcal: 215, carbs: 12.0, protein: 2.8, fat: 17.5, fiber: 3.2, ca: 48, fe: 2.2, k: 180, mg: 24, zn: 0.5, na: 2400, vitA: 85, vitC: 8, vitD: 0, vitE: 2.4, vitB6: 0.08, folate: 14, vitB12: 0 }
+      },
+      {
+        label: "+2 tbsp Curd", name: "Fresh Curd (Perugu)", grams: 30,
+        per100: { kcal: 61, carbs: 4.7, protein: 3.5, fat: 3.3, fiber: 0, ca: 121, fe: 0.05, k: 155, mg: 12, zn: 0.59, na: 46, vitA: 27, vitC: 0.5, vitD: 0.1, vitE: 0.06, vitB6: 0.03, folate: 7, vitB12: 0.37 }
+      }
     ];
 
     // =========================================================================
-    // 3. APPLICATION STATE & FIREBASE PERSISTENCE
+    // 3. STATE & LOCAL STORAGE PERSISTENCE
     // =========================================================================
+    function makeId() {
+      return (typeof crypto !== "undefined" && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : `id_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
     function getTodayISO() {
       const d = new Date();
       const tzOffset = d.getTimezoneOffset() * 60000;
@@ -828,98 +808,119 @@
       selectedDate: getTodayISO(),
       profile: { ...DEFAULT_PROFILE },
       targets: { ...DEFAULT_TARGETS },
-      logsByDate: {},       // { "YYYY-MM-DD": [ { id, mealType, timestamp, items: [...] } ] }
-      pendingPlate: [],     // Items currently in the Doubt-Fix review bar
-      swapTargetIndex: null,// If swapping a specific item via Manual Bar
-      manualCategory: "All",
+      logsByDate: {},
+      pendingPlate: [],  // Camera scanned items
+      manualPlate: [],   // Manual Plate builder items
       cameraStream: null,
       facingMode: "environment",
-      capturedBase64: null
+      capturedBase64: null,
+      apiKey: ""
     };
 
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    const appId = typeof __app_id !== "undefined" ? __app_id : "nutriplate-100-app";
-
-    async function initFirebase() {
+    function loadLocalData() {
       try {
-        if (typeof __firebase_config === "undefined" || !__firebase_config) {
-          setSyncStatus("Session Mode", "bg-slate-100 text-slate-600 border-slate-200");
-          return;
+        const logs = localStorage.getItem(STORAGE_LOGS_KEY);
+        if (logs) state.logsByDate = JSON.parse(logs) || {};
+      } catch (e) { console.error(e); }
+
+      try {
+        const settings = localStorage.getItem(STORAGE_SETTINGS_KEY);
+        if (settings) {
+          const parsed = JSON.parse(settings);
+          if (parsed.profile) state.profile = { ...DEFAULT_PROFILE, ...parsed.profile };
+          if (parsed.targets) state.targets = { ...DEFAULT_TARGETS, ...parsed.targets };
         }
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-        auth = getAuth(app);
+      } catch (e) { console.error(e); }
 
-        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-        currentUser = auth.currentUser;
-        if (!currentUser) return;
-
-        setSyncStatus("Auto-Saved", "bg-emerald-50 text-emerald-700 border-emerald-200");
-
-        // Listen to settings (profile + targets)
-        const settingsRef = doc(db, "artifacts", appId, "users", currentUser.uid, "nutriplate_settings", "main");
-        onSnapshot(settingsRef, (snap) => {
-          if (snap.exists()) {
-            const data = snap.data();
-            if (data.profile) state.profile = { ...DEFAULT_PROFILE, ...data.profile };
-            if (data.targets) state.targets = { ...DEFAULT_TARGETS, ...data.targets };
-            renderAll();
-          }
-        }, (err) => console.error("Settings sync error:", err));
-
-        // Listen to all daily logs
-        const logsCol = collection(db, "artifacts", appId, "users", currentUser.uid, "nutriplate_days");
-        onSnapshot(logsCol, (snap) => {
-          const updated = {};
-          snap.forEach((docSnap) => {
-            const d = docSnap.data();
-            updated[docSnap.id] = Array.isArray(d.meals) ? d.meals : [];
-          });
-          state.logsByDate = updated;
-          renderAll();
-        }, (err) => console.error("Logs sync error:", err));
-      } catch (err) {
-        console.error("Firebase init error:", err);
-        setSyncStatus("Session Mode", "bg-slate-100 text-slate-600 border-slate-200");
-      }
+      try {
+        state.apiKey = (localStorage.getItem(STORAGE_API_KEY) || "").trim();
+      } catch (e) { state.apiKey = ""; }
     }
 
-    function setSyncStatus(text, classes) {
-      ["sync-badge", "sync-badge-desktop"].forEach((id) => {
+    function saveLogs() {
+      try { localStorage.setItem(STORAGE_LOGS_KEY, JSON.stringify(state.logsByDate)); }
+      catch (e) { console.error(e); }
+    }
+
+    function saveSettings() {
+      try {
+        localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify({
+          profile: state.profile,
+          targets: state.targets
+        }));
+      } catch (e) { console.error(e); }
+    }
+
+    function updateOnlineAndKeyUI() {
+      const isOnline = navigator.onLine;
+      const hasKey = Boolean(state.apiKey);
+
+      // Header online badges
+      const badgeClass = isOnline
+        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+        : "bg-rose-50 text-rose-700 border-rose-200";
+      const badgeText = isOnline ? "Online" : "Offline";
+      ["online-badge-mobile", "online-badge-desktop"].forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
-        el.className = `${id === "sync-badge" ? "sm:hidden" : "hidden sm:inline-flex"} items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-semibold border ${classes}`;
-        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-current"></span> ${text}`;
+        el.className = `${id === "online-badge-mobile" ? "sm:hidden inline-flex" : "hidden sm:inline-flex"} items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-semibold border ${badgeClass}`;
+        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-current"></span> ${badgeText}`;
       });
+
+      // Camera card live AI pill
+      const camStatus = document.getElementById("camera-ai-status");
+      if (!isOnline) {
+        camStatus.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700";
+        camStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-current"></span> Offline`;
+      } else if (hasKey) {
+        camStatus.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700";
+        camStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-current"></span> Online AI Ready`;
+      } else {
+        camStatus.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800";
+        camStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-current"></span> Add API Key`;
+      }
+
+      // Banner & Settings tab
+      document.getElementById("api-key-banner").classList.toggle("hidden", hasKey);
+      const settingsStatus = document.getElementById("settings-key-status");
+      settingsStatus.textContent = hasKey ? "Saved & Active" : "Not Set";
+      settingsStatus.className = hasKey
+        ? "px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"
+        : "px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+      document.getElementById("settings-api-key").value = state.apiKey;
     }
 
-    async function saveDayToCloud(dateStr) {
-      if (!db || !currentUser) return;
+    function saveApiKey(val) {
+      state.apiKey = (val || "").trim();
       try {
-        const dayRef = doc(db, "artifacts", appId, "users", currentUser.uid, "nutriplate_days", dateStr);
-        await setDoc(dayRef, { meals: state.logsByDate[dateStr] || [], updatedAt: Date.now() });
-      } catch (err) {
-        console.error("Save day error:", err);
-        showToast("Could not sync to cloud, kept in session.", "amber");
-      }
+        if (state.apiKey) localStorage.setItem(STORAGE_API_KEY, state.apiKey);
+        else localStorage.removeItem(STORAGE_API_KEY);
+      } catch (e) { console.error(e); }
+      updateOnlineAndKeyUI();
     }
 
-    async function saveSettingsToCloud() {
-      if (!db || !currentUser) return;
-      try {
-        const settingsRef = doc(db, "artifacts", appId, "users", currentUser.uid, "nutriplate_settings", "main");
-        await setDoc(settingsRef, { profile: state.profile, targets: state.targets, updatedAt: Date.now() });
-      } catch (err) {
-        console.error("Save settings error:", err);
-      }
-    }
+    window.addEventListener("online", updateOnlineAndKeyUI);
+    window.addEventListener("offline", updateOnlineAndKeyUI);
+
+    document.getElementById("btn-save-banner-key").addEventListener("click", () => {
+      const val = document.getElementById("banner-api-key").value.trim();
+      if (!val) { showToast("Paste your Gemini API key first.", "amber"); return; }
+      saveApiKey(val);
+      document.getElementById("banner-api-key").value = "";
+      showToast("Online AI Camera connected!", "emerald");
+    });
+
+    document.getElementById("btn-save-settings-key").addEventListener("click", () => {
+      const val = document.getElementById("settings-api-key").value.trim();
+      if (!val) { showToast("Enter a valid Gemini API key.", "amber"); return; }
+      saveApiKey(val);
+      showToast("Gemini API key saved!", "emerald");
+    });
+
+    document.getElementById("btn-clear-settings-key").addEventListener("click", () => {
+      saveApiKey("");
+      showToast("API key removed.", "amber");
+    });
 
     // =========================================================================
     // 4. UTILITIES & NUTRITION MATH
@@ -951,9 +952,7 @@
     function scaleNutrients(per100, grams) {
       const factor = (Number(grams) || 0) / 100;
       const out = {};
-      ALL_KEYS.forEach((k) => {
-        out[k] = Number(((per100[k] || 0) * factor).toFixed(2));
-      });
+      ALL_KEYS.forEach((k) => { out[k] = Number(((per100?.[k] || 0) * factor).toFixed(2)); });
       return out;
     }
 
@@ -968,8 +967,7 @@
 
     function getDayTotals(dateStr) {
       const meals = state.logsByDate[dateStr] || [];
-      const allItems = meals.flatMap((m) => m.items || []);
-      return sumItems(allItems);
+      return sumItems(meals.flatMap((m) => m.items || []));
     }
 
     function getMacroComposition(totals) {
@@ -987,18 +985,17 @@
     function computeScores(totals) {
       let macroSum = 0;
       MACRO_KEYS.forEach((k) => {
-        const pct = state.targets[k] > 0 ? Math.min(100, (totals[k] / state.targets[k]) * 100) : 0;
-        macroSum += pct;
+        macroSum += state.targets[k] > 0 ? Math.min(100, (totals[k] / state.targets[k]) * 100) : 0;
       });
       let microSum = 0;
       MICRO_KEYS.forEach((k) => {
-        const pct = state.targets[k] > 0 ? Math.min(100, (totals[k] / state.targets[k]) * 100) : 0;
-        microSum += pct;
+        microSum += state.targets[k] > 0 ? Math.min(100, (totals[k] / state.targets[k]) * 100) : 0;
       });
-      const macroAvg = Math.round(macroSum / MACRO_KEYS.length);
-      const microAvg = Math.round(microSum / MICRO_KEYS.length);
-      const overall = Math.round((macroSum + microSum) / ALL_KEYS.length);
-      return { macroAvg, microAvg, overall };
+      return {
+        macroAvg: Math.round(macroSum / MACRO_KEYS.length),
+        microAvg: Math.round(microSum / MICRO_KEYS.length),
+        overall: Math.round((macroSum + microSum) / ALL_KEYS.length)
+      };
     }
 
     function fmtNum(val, decimals = 1) {
@@ -1007,36 +1004,65 @@
     }
 
     // =========================================================================
-    // 5. GEMINI API INTEGRATION (VISION PLATE SCAN + CUSTOM FOOD LOOKUP)
+    // 5. ONLINE GEMINI AI (UNIVERSAL FOOD, JUNK FOOD & CHOCOLATE RECOGNITION)
     // =========================================================================
-    async function callGeminiWithBackoff(payload) {
-      const apiKey = ""; // Provided at runtime by Canvas
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-      const delays = [1000, 2000, 4000];
-      for (let attempt = 0; attempt <= delays.length; attempt++) {
+    async function callGemini(payload) {
+      if (!navigator.onLine) throw new Error("OFFLINE");
+      if (!state.apiKey) throw new Error("NO_API_KEY");
+
+      const models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-3-flash-preview"];
+      let lastError = null;
+
+      for (const model of models) {
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
         try {
           const resp = await fetch(apiUrl, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
           });
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          if (resp.status === 404) {
+            lastError = new Error(`Model ${model} unavailable`);
+            continue;
+          }
+          if (!resp.ok) {
+            const errText = await resp.text();
+            throw new Error(`HTTP ${resp.status}: ${errText.slice(0, 120)}`);
+          }
           return await resp.json();
         } catch (err) {
-          if (attempt === delays.length) throw err;
-          await new Promise((r) => setTimeout(r, delays[attempt]));
+          lastError = err;
+          if (String(err.message).includes("HTTP 400") || String(err.message).includes("HTTP 403")) {
+            throw err;
+          }
         }
       }
+      throw lastError || new Error("AI request failed");
     }
 
-    async function analyzePlateWithGemini(base64Data) {
-      const knownNames = FOOD_DB.map((f) => f.name).join(", ");
-      const prompt = `Analyze this food plate image carefully. Recognize Andhra / South Indian and everyday dishes.
-For EVERY visible food item on the plate:
-1. Identify the dish name (match from this list when possible: ${knownNames}).
-2. Visually estimate the APPROXIMATE QUANTITY using plate proportions: return approxGrams (number), approxPortion (e.g., "~1.5 cups", "~1 katori", "~2 pieces"), and portionReason (short visual explanation like "Covers ~35% of standard plate, medium mound").
-3. Assign a confidence score (0-100). Set isDoubt=true if confidence < 85 OR if the exact dal/curry/oil/portion is visually uncertain. Include doubtReason and 2-3 alternatives from the list above.
-4. Provide realistic PER-100G nutrition values for all 5 macros (kcal, carbs, protein, fat, fiber) and all 13 micronutrients (ca, fe, k, mg, zn, na, vitA, vitC, vitD, vitE, vitB6, folate, vitB12).`;
+    const PER100_SCHEMA = {
+      type: "OBJECT",
+      properties: {
+        kcal: { type: "NUMBER" }, carbs: { type: "NUMBER" }, protein: { type: "NUMBER" },
+        fat: { type: "NUMBER" }, fiber: { type: "NUMBER" }, ca: { type: "NUMBER" },
+        fe: { type: "NUMBER" }, k: { type: "NUMBER" }, mg: { type: "NUMBER" },
+        zn: { type: "NUMBER" }, na: { type: "NUMBER" }, vitA: { type: "NUMBER" },
+        vitC: { type: "NUMBER" }, vitD: { type: "NUMBER" }, vitE: { type: "NUMBER" },
+        vitB6: { type: "NUMBER" }, folate: { type: "NUMBER" }, vitB12: { type: "NUMBER" }
+      }
+    };
+
+    async function analyzeFoodImageOnline(base64Data) {
+      const prompt = `Identify EVERY food, drink, snack, junk food, street food, dessert, or chocolate visible in this photo.
+Recognize all cuisines (home-cooked Indian/Andhra meals, restaurant dishes, fast food like pizza/burgers/fries/noodles, packaged snacks like Lay's/Kurkure/biscuits, and chocolates like Cadbury Dairy Milk, KitKat, Snickers, 5 Star, Perk, dark chocolate, pastries, ice cream).
+If a wrapper or brand label is visible, read the brand name and net weight accurately.
+For EVERY visible item return:
+1. name (clear dish or brand name)
+2. approxGrams (realistic numeric estimate in grams)
+3. approxPortion (e.g., "1 small bar (25g)", "1.5 cups", "2 pieces")
+4. portionReason (short visual cue)
+5. confidence (0-100), isDoubt (true if confidence < 85 or exact filling/oil/portion is uncertain), doubtReason, and 2-3 likely alternatives
+6. per100: realistic per-100g nutrition values for all 5 macros (kcal, carbs, protein, fat, fiber) and 13 micronutrients (ca, fe, k, mg, zn, na, vitA, vitC, vitD, vitE, vitB6, folate, vitB12).`;
 
       const payload = {
         contents: [{
@@ -1064,17 +1090,7 @@ For EVERY visible food item on the plate:
                     isDoubt: { type: "BOOLEAN" },
                     doubtReason: { type: "STRING" },
                     alternatives: { type: "ARRAY", items: { type: "STRING" } },
-                    per100: {
-                      type: "OBJECT",
-                      properties: {
-                        kcal: { type: "NUMBER" }, carbs: { type: "NUMBER" }, protein: { type: "NUMBER" },
-                        fat: { type: "NUMBER" }, fiber: { type: "NUMBER" }, ca: { type: "NUMBER" },
-                        fe: { type: "NUMBER" }, k: { type: "NUMBER" }, mg: { type: "NUMBER" },
-                        zn: { type: "NUMBER" }, na: { type: "NUMBER" }, vitA: { type: "NUMBER" },
-                        vitC: { type: "NUMBER" }, vitD: { type: "NUMBER" }, vitE: { type: "NUMBER" },
-                        vitB6: { type: "NUMBER" }, folate: { type: "NUMBER" }, vitB12: { type: "NUMBER" }
-                      }
-                    }
+                    per100: PER100_SCHEMA
                   },
                   required: ["name", "approxGrams", "approxPortion", "confidence", "isDoubt", "per100"]
                 }
@@ -1085,31 +1101,28 @@ For EVERY visible food item on the plate:
         }
       };
 
-      const result = await callGeminiWithBackoff(payload);
+      const result = await callGemini(payload);
       const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
       if (!rawText) throw new Error("Empty AI response");
       const parsed = JSON.parse(rawText);
-      return (parsed.items || []).map((item) => {
-        // If AI matched a preloaded food, prefer our verified per100 values
-        const dbMatch = FOOD_DB.find((f) => f.name.toLowerCase() === item.name.toLowerCase());
-        return {
-          uid: crypto.randomUUID(),
-          name: dbMatch ? dbMatch.name : item.name,
-          grams: Math.max(5, Math.round(item.approxGrams || 100)),
-          baseGrams: Math.max(5, Math.round(item.approxGrams || 100)),
-          approxPortion: item.approxPortion || "~1 serving",
-          portionReason: item.portionReason || "Estimated visually from plate area",
-          confidence: Math.min(100, Math.max(10, Math.round(item.confidence || 80))),
-          isDoubt: Boolean(item.isDoubt || (item.confidence || 80) < 85),
-          doubtReason: item.doubtReason || "",
-          alternatives: Array.isArray(item.alternatives) ? item.alternatives.slice(0, 3) : [],
-          per100: dbMatch ? { ...dbMatch.per100 } : item.per100
-        };
-      });
+
+      return (parsed.items || []).map((item) => ({
+        uid: makeId(),
+        name: item.name,
+        grams: Math.max(5, Math.round(item.approxGrams || 100)),
+        baseGrams: Math.max(5, Math.round(item.approxGrams || 100)),
+        approxPortion: item.approxPortion || "~1 serving",
+        portionReason: item.portionReason || "Estimated visually from photo",
+        confidence: Math.min(100, Math.max(10, Math.round(item.confidence || 85))),
+        isDoubt: Boolean(item.isDoubt || (item.confidence || 85) < 85),
+        doubtReason: item.doubtReason || "",
+        alternatives: Array.isArray(item.alternatives) ? item.alternatives.slice(0, 3) : [],
+        per100: item.per100 || emptyTotals()
+      }));
     }
 
-    async function lookupCustomFoodWithGemini(foodName) {
-      const prompt = `Provide realistic per-100g nutrition data for "${foodName}" (Indian / everyday preparation), plus a typical servingGrams and servingLabel.`;
+    async function searchFoodOnline(queryText) {
+      const prompt = `Provide accurate per-100g nutrition data for "${queryText}" (can be any home meal, Indian dish, fast food, packaged snack, or branded chocolate), plus a typical single servingGrams and servingLabel.`;
       const payload = {
         contents: [{ role: "user", parts: [{ text: prompt }] }],
         generationConfig: {
@@ -1120,30 +1133,31 @@ For EVERY visible food item on the plate:
               name: { type: "STRING" },
               servingGrams: { type: "NUMBER" },
               servingLabel: { type: "STRING" },
-              per100: {
-                type: "OBJECT",
-                properties: {
-                  kcal: { type: "NUMBER" }, carbs: { type: "NUMBER" }, protein: { type: "NUMBER" },
-                  fat: { type: "NUMBER" }, fiber: { type: "NUMBER" }, ca: { type: "NUMBER" },
-                  fe: { type: "NUMBER" }, k: { type: "NUMBER" }, mg: { type: "NUMBER" },
-                  zn: { type: "NUMBER" }, na: { type: "NUMBER" }, vitA: { type: "NUMBER" },
-                  vitC: { type: "NUMBER" }, vitD: { type: "NUMBER" }, vitE: { type: "NUMBER" },
-                  vitB6: { type: "NUMBER" }, folate: { type: "NUMBER" }, vitB12: { type: "NUMBER" }
-                }
-              }
+              per100: PER100_SCHEMA
             },
             required: ["name", "servingGrams", "servingLabel", "per100"]
           }
         }
       };
-      const result = await callGeminiWithBackoff(payload);
+      const result = await callGemini(payload);
       const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
       if (!rawText) throw new Error("Empty lookup response");
       return JSON.parse(rawText);
     }
 
+    function handleAiError(err) {
+      console.error(err);
+      if (err.message === "OFFLINE") {
+        showToast("You are offline. Connect to the internet for online AI food search.", "amber");
+      } else if (err.message === "NO_API_KEY") {
+        showToast("Save your free Gemini API key in Scan or Targets tab first.", "amber");
+      } else {
+        showToast("Online AI request failed. Check your API key and connection.", "rose");
+      }
+    }
+
     // =========================================================================
-    // 6. WEBCAM & PHOTO UPLOAD LOGIC
+    // 6. CAMERA & PHOTO UPLOAD
     // =========================================================================
     const videoEl = document.getElementById("camera-video");
     const previewEl = document.getElementById("captured-preview");
@@ -1172,7 +1186,7 @@ For EVERY visible food item on the plate:
         camBtnLabel.textContent = "Stop Camera";
         btnScanPlate.disabled = false;
       } catch (err) {
-        showToast("Camera permission denied or unavailable. Use Upload Photo or Sample Plate.", "amber");
+        showToast("Camera permission denied or unavailable. Use Upload Photo instead.", "amber");
       }
     }
 
@@ -1212,13 +1226,23 @@ For EVERY visible food item on the plate:
         previewEl.classList.remove("hidden");
         idleEl.classList.add("hidden");
         btnScanPlate.disabled = false;
-        showToast("Photo loaded! Click 'Scan & Estimate Plate'.", "indigo");
+        showToast("Photo ready! Tap 'Scan Any Food Online'.", "indigo");
       };
       reader.readAsDataURL(file);
       e.target.value = "";
     });
 
     btnScanPlate.addEventListener("click", async () => {
+      if (!navigator.onLine) {
+        showToast("Internet connection needed to scan foods online.", "amber");
+        return;
+      }
+      if (!state.apiKey) {
+        showToast("Add your free Gemini API key in the yellow bar above first.", "amber");
+        document.getElementById("banner-api-key")?.focus();
+        return;
+      }
+
       let b64 = state.capturedBase64;
       if (state.cameraStream && videoEl.videoWidth > 0) {
         canvasEl.width = Math.min(1024, videoEl.videoWidth);
@@ -1239,61 +1263,53 @@ For EVERY visible food item on the plate:
 
       scanLoader.classList.remove("hidden");
       try {
-        const detected = await analyzePlateWithGemini(b64);
+        const detected = await analyzeFoodImageOnline(b64);
         if (!detected.length) {
-          showToast("No food items detected. Try better lighting or add manually.", "amber");
+          showToast("No food detected. Try clearer lighting or use Manual Plate.", "amber");
         } else {
           state.pendingPlate = detected;
           renderPendingPlate();
-          showToast(`Detected ${detected.length} items with approximate portions!`, "emerald");
+          showToast(`Found ${detected.length} item${detected.length === 1 ? "" : "s"}!`, "emerald");
         }
       } catch (err) {
-        console.error(err);
-        showToast("AI scan failed. Check connection or use the Manual Bar.", "rose");
+        handleAiError(err);
       } finally {
         scanLoader.classList.add("hidden");
       }
     });
 
-    // Sample Andhra Lunch Plate Demo
+    // Sample Plate Demo
     document.getElementById("btn-sample-plate").addEventListener("click", () => {
-      const findFood = (name) => FOOD_DB.find((f) => f.name === name);
-      const rice = findFood("Steamed White Rice");
-      const pappu = findFood("Andhra Tomato Pappu");
-      const benda = findFood("Bendakaya (okra)");
-      const curd = findFood("Fresh Curd (perugu)");
+      const rice = REGULAR_FOODS.find((f) => f.name === "Steamed White Rice");
+      const pappu = REGULAR_FOODS.find((f) => f.name === "Andhra Tomato Pappu");
+      const curd = REGULAR_FOODS.find((f) => f.name === "Fresh Curd (Perugu)");
 
       state.pendingPlate = [
         {
-          uid: crypto.randomUUID(), name: rice.name, grams: 200, baseGrams: 200,
-          approxPortion: "~1.4 cups", portionReason: "Covers ~40% of standard plate, medium mound",
-          confidence: 94, isDoubt: false, doubtReason: "", alternatives: [], per100: { ...rice.per100 }
+          uid: makeId(), name: rice.name, grams: 200, baseGrams: 200,
+          approxPortion: "~1.4 cups", portionReason: "Covers ~40% of plate",
+          confidence: 95, isDoubt: false, doubtReason: "", alternatives: [], per100: { ...rice.per100 }
         },
         {
-          uid: crypto.randomUUID(), name: pappu.name, grams: 150, baseGrams: 150,
-          approxPortion: "~1 katori", portionReason: "Medium katori filled ~85%",
-          confidence: 74, isDoubt: true,
-          doubtReason: "Looks like yellow/red dal — confirm if Andhra Tomato Pappu or Toor Dal; tadka oil uncertain.",
-          alternatives: ["Toor Dal", "Moong Dal", "Sambar"], per100: { ...pappu.per100 }
+          uid: makeId(), name: pappu.name, grams: 150, baseGrams: 150,
+          approxPortion: "~1 katori", portionReason: "Medium katori",
+          confidence: 76, isDoubt: true,
+          doubtReason: "Looks like dal — confirm if Andhra Tomato Pappu or Toor Dal.",
+          alternatives: ["Toor Dal", "Sambar"], per100: { ...pappu.per100 }
         },
         {
-          uid: crypto.randomUUID(), name: benda.name, grams: 110, baseGrams: 110,
-          approxPortion: "~1 small katori", portionReason: "Side portion covering ~15% of plate",
-          confidence: 89, isDoubt: false, doubtReason: "", alternatives: [], per100: { ...benda.per100 }
-        },
-        {
-          uid: crypto.randomUUID(), name: curd.name, grams: 100, baseGrams: 100,
-          approxPortion: "~1 small cup", portionReason: "Standard small curd bowl",
+          uid: makeId(), name: curd.name, grams: 100, baseGrams: 100,
+          approxPortion: "~1 small bowl", portionReason: "Side curd bowl",
           confidence: 96, isDoubt: false, doubtReason: "", alternatives: [], per100: { ...curd.per100 }
         }
       ];
       document.getElementById("meal-type-select").value = "Lunch";
       renderPendingPlate();
-      showToast("Sample Andhra Lunch Plate loaded — 1 item flagged for verification!", "amber");
+      showToast("Sample plate loaded!", "amber");
     });
 
     // =========================================================================
-    // 7. DOUBT-FIX REVIEW PANEL & MANUAL BAR
+    // 7. SCANNED PLATE REVIEW PANEL
     // =========================================================================
     function renderHiddenExtras() {
       const container = document.getElementById("hidden-extras-chips");
@@ -1306,174 +1322,44 @@ For EVERY visible food item on the plate:
       container.querySelectorAll(".btn-add-extra").forEach((btn) => {
         btn.addEventListener("click", () => {
           const ex = HIDDEN_EXTRAS[Number(btn.dataset.extraIdx)];
-          const f = FOOD_DB.find((item) => item.name === ex.foodName);
-          if (!f) return;
           state.pendingPlate.push({
-            uid: crypto.randomUUID(),
-            name: f.name,
-            grams: ex.grams,
-            baseGrams: ex.grams,
-            approxPortion: ex.label.replace("+", ""),
-            portionReason: "Added from Hidden Plate Extras",
-            confidence: 100,
-            isDoubt: false,
-            doubtReason: "",
-            alternatives: [],
-            per100: { ...f.per100 }
+            uid: makeId(), name: ex.name, grams: ex.grams, baseGrams: ex.grams,
+            approxPortion: ex.label.replace("+", ""), portionReason: "Added from Quick Extras",
+            confidence: 100, isDoubt: false, doubtReason: "", alternatives: [], per100: { ...ex.per100 }
           });
           renderPendingPlate();
-          showToast(`Added ${f.name} (${ex.grams}g)`, "emerald");
+          showToast(`Added ${ex.name}`, "emerald");
         });
       });
     }
 
-    function openManualBar(swapIndex = null) {
-      state.swapTargetIndex = swapIndex;
-      const drawer = document.getElementById("manual-bar-drawer");
-      const title = document.getElementById("manual-bar-title");
-      const reviewEmpty = document.getElementById("review-empty");
-      const reviewPanel = document.getElementById("review-panel");
-
-      reviewEmpty.classList.add("hidden");
-      reviewPanel.classList.remove("hidden");
-      drawer.classList.remove("hidden");
-
-      if (swapIndex !== null && state.pendingPlate[swapIndex]) {
-        title.textContent = `Swap "${state.pendingPlate[swapIndex].name}" — Pick from 122 Foods or AI Lookup`;
-      } else {
-        title.textContent = "Add Food to Plate — 122 Preloaded Foods + AI Lookup";
-      }
-      document.getElementById("manual-search-input").focus();
-      renderManualCategories();
-      renderManualResults();
-    }
-
-    function closeManualBar() {
-      state.swapTargetIndex = null;
-      document.getElementById("manual-bar-drawer").classList.add("hidden");
-      if (state.pendingPlate.length === 0) {
-        document.getElementById("review-panel").classList.add("hidden");
-        document.getElementById("review-empty").classList.remove("hidden");
-      }
-    }
-
-    document.getElementById("btn-open-manual-direct").addEventListener("click", () => openManualBar(null));
-    document.getElementById("btn-add-item-manual").addEventListener("click", () => openManualBar(null));
-    document.getElementById("btn-close-manual-bar").addEventListener("click", closeManualBar);
     document.getElementById("btn-clear-plate").addEventListener("click", () => {
       state.pendingPlate = [];
-      closeManualBar();
       renderPendingPlate();
     });
 
-    function renderManualCategories() {
-      const cats = ["All", ...new Set(FOOD_DB.map((f) => f.category))];
-      const container = document.getElementById("manual-category-pills");
-      container.innerHTML = cats.map((cat) => `
-        <button data-cat="${cat}" class="cat-pill whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold border transition ${
-          state.manualCategory === cat
-            ? "bg-indigo-600 text-white border-indigo-600"
-            : "bg-white text-slate-600 border-slate-200 hover:bg-indigo-50"
-        }">${cat}</button>
-      `).join("");
-
-      container.querySelectorAll(".cat-pill").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.manualCategory = btn.dataset.cat;
-          renderManualCategories();
-          renderManualResults();
-        });
-      });
-    }
-
-    function renderManualResults() {
-      const q = document.getElementById("manual-search-input").value.trim().toLowerCase();
-      const filtered = FOOD_DB.filter((f) => {
-        const matchCat = state.manualCategory === "All" || f.category === state.manualCategory;
-        const matchQ = !q || f.name.toLowerCase().includes(q) || f.category.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-
-      const container = document.getElementById("manual-search-results");
-      if (!filtered.length) {
-        container.innerHTML = `<div class="p-3 rounded-xl bg-white border border-indigo-100 text-xs text-slate-500 text-center">No match in 122 foods. Click <strong>✨ AI Lookup</strong> above to fetch "${q}"!</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.slice(0, 40).map((f) => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 transition">
-          <div class="min-w-0">
-            <div class="text-xs font-bold text-slate-900 truncate">${f.name}</div>
-            <div class="text-[11px] text-slate-500">${f.category} &bull; ${f.servingGrams}g (${f.servingLabel}) &bull; ${Math.round(f.per100.kcal * f.servingGrams / 100)} kcal</div>
-          </div>
-          <button data-food-id="${f.id}" class="btn-pick-food px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold flex-shrink-0 transition">
-            ${state.swapTargetIndex !== null ? "Swap" : "+ Add"}
-          </button>
-        </div>
-      `).join("");
-
-      container.querySelectorAll(".btn-pick-food").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const f = FOOD_DB.find((item) => item.id === btn.dataset.foodId);
-          if (!f) return;
-          applyFoodSelection(f);
-        });
-      });
-    }
-
-    function applyFoodSelection(foodObj) {
-      if (state.swapTargetIndex !== null && state.pendingPlate[state.swapTargetIndex]) {
-        const old = state.pendingPlate[state.swapTargetIndex];
-        state.pendingPlate[state.swapTargetIndex] = {
-          ...old,
-          name: foodObj.name,
-          per100: { ...foodObj.per100 },
-          confidence: 100,
-          isDoubt: false,
-          doubtReason: "",
-          alternatives: []
-        };
-        showToast(`Swapped to ${foodObj.name}`, "emerald");
-      } else {
-        state.pendingPlate.push({
-          uid: crypto.randomUUID(),
-          name: foodObj.name,
-          grams: foodObj.servingGrams || 100,
-          baseGrams: foodObj.servingGrams || 100,
-          approxPortion: foodObj.servingLabel || "~1 serving",
-          portionReason: "Added via Manual Bar",
-          confidence: 100,
-          isDoubt: false,
-          doubtReason: "",
-          alternatives: [],
-          per100: { ...foodObj.per100 }
-        });
-        showToast(`Added ${foodObj.name}`, "emerald");
-      }
-      closeManualBar();
-      renderPendingPlate();
-    }
-
-    document.getElementById("manual-search-input").addEventListener("input", renderManualResults);
-
-    document.getElementById("btn-ai-lookup").addEventListener("click", async () => {
-      const q = document.getElementById("manual-search-input").value.trim();
-      if (!q) {
-        showToast("Type a custom food name first.", "amber");
-        return;
-      }
-      const btn = document.getElementById("btn-ai-lookup");
+    document.getElementById("btn-scan-quick-ai").addEventListener("click", async () => {
+      const inp = document.getElementById("scan-quick-ai-input");
+      const q = inp.value.trim();
+      if (!q) { showToast("Type any food or chocolate name first.", "amber"); return; }
+      const btn = document.getElementById("btn-scan-quick-ai");
       btn.disabled = true;
-      btn.textContent = "Looking up...";
+      btn.textContent = "Searching...";
       try {
-        const res = await lookupCustomFoodWithGemini(q);
-        applyFoodSelection(res);
-        document.getElementById("manual-search-input").value = "";
+        const res = await searchFoodOnline(q);
+        state.pendingPlate.push({
+          uid: makeId(), name: res.name, grams: res.servingGrams || 100, baseGrams: res.servingGrams || 100,
+          approxPortion: res.servingLabel || "~1 serving", portionReason: "Added via online search",
+          confidence: 100, isDoubt: false, doubtReason: "", alternatives: [], per100: res.per100
+        });
+        inp.value = "";
+        renderPendingPlate();
+        showToast(`Added ${res.name} to scanned plate!`, "emerald");
       } catch (err) {
-        showToast("AI Lookup failed. Please try again.", "rose");
+        handleAiError(err);
       } finally {
         btn.disabled = false;
-        btn.textContent = "✨ AI Lookup";
+        btn.textContent = "✨ Add Online";
       }
     });
 
@@ -1484,11 +1370,8 @@ For EVERY visible food item on the plate:
       const doubtBadge = document.getElementById("doubt-count-badge");
 
       if (state.pendingPlate.length === 0) {
-        if (document.getElementById("manual-bar-drawer").classList.contains("hidden")) {
-          reviewEmpty.classList.remove("hidden");
-          reviewPanel.classList.add("hidden");
-        }
-        listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No items on plate yet. Search below or scan a plate.</p>`;
+        reviewEmpty.classList.remove("hidden");
+        reviewPanel.classList.add("hidden");
         doubtBadge.classList.add("hidden");
         updatePlatePreview();
         return;
@@ -1500,7 +1383,7 @@ For EVERY visible food item on the plate:
       const doubtCount = state.pendingPlate.filter((i) => i.isDoubt || i.confidence < 85).length;
       if (doubtCount > 0) {
         doubtBadge.classList.remove("hidden");
-        doubtBadge.textContent = `${doubtCount} Needs Verification`;
+        doubtBadge.textContent = `${doubtCount} Verify`;
       } else {
         doubtBadge.classList.add("hidden");
       }
@@ -1513,46 +1396,37 @@ For EVERY visible food item on the plate:
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-sm font-bold text-slate-900">${item.name}</span>
+                  <span class="text-sm font-bold text-slate-900">${escapeHtml(item.name)}</span>
                   ${flagged
-                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-900">⚠️ Needs Verification (${item.confidence}%)</span>`
+                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-900">⚠️ Verify (${item.confidence}%)</span>`
                     : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800">${item.confidence}% match</span>`
                   }
                 </div>
                 <p class="text-[11px] text-slate-500 mt-0.5">
-                  Est. <strong>${item.approxPortion}</strong> &bull; ${item.portionReason}
+                  Est. <strong>${escapeHtml(item.approxPortion)}</strong> &bull; ${escapeHtml(item.portionReason)}
                 </p>
               </div>
-              <div class="flex items-center gap-1.5">
-                <button data-swap-idx="${idx}" class="btn-swap-item px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-slate-200 text-[11px] font-semibold transition">
-                  Swap Food
-                </button>
-                <button data-del-idx="${idx}" class="btn-del-item p-1 rounded-lg hover:bg-rose-100 text-slate-400 hover:text-rose-600 transition" title="Remove">
-                  ✕
-                </button>
-              </div>
+              <button data-del-idx="${idx}" class="btn-del-item p-1 rounded-lg hover:bg-rose-100 text-slate-400 hover:text-rose-600 transition" title="Remove">
+                ✕
+              </button>
             </div>
 
             ${flagged && item.doubtReason ? `
               <div class="mt-2 p-2 rounded-lg bg-amber-100/70 text-[11px] text-amber-950">
-                <strong>AI Note:</strong> ${item.doubtReason}
-                ${item.alternatives?.length ? `
-                  <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-                    <span class="font-semibold">Quick swap:</span>
-                    ${item.alternatives.map((alt) => `
-                      <button data-alt-idx="${idx}" data-alt-name="${alt}" class="btn-alt-swap px-2 py-0.5 rounded-full bg-white hover:bg-amber-200 text-amber-900 border border-amber-300 font-semibold transition">
-                        ${alt}
-                      </button>
-                    `).join("")}
-                    <button data-verify-idx="${idx}" class="btn-verify-item px-2 py-0.5 rounded-full bg-emerald-600 text-white font-semibold">
-                      ✓ Confirm as ${item.name}
+                <strong>AI Note:</strong> ${escapeHtml(item.doubtReason)}
+                <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                  ${(item.alternatives || []).map((alt) => `
+                    <button data-alt-idx="${idx}" data-alt-name="${escapeHtml(alt)}" class="btn-alt-swap px-2 py-0.5 rounded-full bg-white hover:bg-amber-200 text-amber-900 border border-amber-300 font-semibold transition">
+                      Swap: ${escapeHtml(alt)}
                     </button>
-                  </div>
-                ` : ""}
+                  `).join("")}
+                  <button data-verify-idx="${idx}" class="btn-verify-item px-2 py-0.5 rounded-full bg-emerald-600 text-white font-semibold">
+                    ✓ Confirm
+                  </button>
+                </div>
               </div>
             ` : ""}
 
-            <!-- Quantity Adjuster -->
             <div class="mt-3 pt-2.5 border-t border-slate-200/70 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
@@ -1576,43 +1450,59 @@ For EVERY visible food item on the plate:
         `;
       }).join("");
 
-      // Bind item events
-      listEl.querySelectorAll(".btn-swap-item").forEach((b) => b.addEventListener("click", () => openManualBar(Number(b.dataset.swapIdx))));
       listEl.querySelectorAll(".btn-del-item").forEach((b) => b.addEventListener("click", () => {
         state.pendingPlate.splice(Number(b.dataset.delIdx), 1);
         renderPendingPlate();
       }));
+
       listEl.querySelectorAll(".btn-verify-item").forEach((b) => b.addEventListener("click", () => {
         const it = state.pendingPlate[Number(b.dataset.verifyIdx)];
         if (it) { it.isDoubt = false; it.confidence = 100; renderPendingPlate(); }
       }));
-      listEl.querySelectorAll(".btn-alt-swap").forEach((b) => b.addEventListener("click", () => {
+
+      listEl.querySelectorAll(".btn-alt-swap").forEach((b) => b.addEventListener("click", async () => {
         const idx = Number(b.dataset.altIdx);
         const altName = b.dataset.altName;
-        const found = FOOD_DB.find((f) => f.name.toLowerCase() === altName.toLowerCase());
-        if (found && state.pendingPlate[idx]) {
-          state.pendingPlate[idx].name = found.name;
-          state.pendingPlate[idx].per100 = { ...found.per100 };
+        const localMatch = REGULAR_FOODS.find((f) => f.name.toLowerCase() === altName.toLowerCase());
+        if (localMatch && state.pendingPlate[idx]) {
+          state.pendingPlate[idx].name = localMatch.name;
+          state.pendingPlate[idx].per100 = { ...localMatch.per100 };
           state.pendingPlate[idx].isDoubt = false;
           state.pendingPlate[idx].confidence = 100;
           renderPendingPlate();
-          showToast(`Swapped to ${found.name}`, "emerald");
-        } else {
-          openManualBar(idx);
-          document.getElementById("manual-search-input").value = altName;
-          renderManualResults();
+          showToast(`Swapped to ${localMatch.name}`, "emerald");
+          return;
+        }
+        b.disabled = true;
+        b.textContent = "Swapping...";
+        try {
+          const res = await searchFoodOnline(altName);
+          if (state.pendingPlate[idx]) {
+            state.pendingPlate[idx].name = res.name;
+            state.pendingPlate[idx].per100 = res.per100;
+            state.pendingPlate[idx].isDoubt = false;
+            state.pendingPlate[idx].confidence = 100;
+            renderPendingPlate();
+            showToast(`Swapped to ${res.name}`, "emerald");
+          }
+        } catch (err) {
+          handleAiError(err);
+          renderPendingPlate();
         }
       }));
+
       listEl.querySelectorAll(".input-item-grams").forEach((inp) => inp.addEventListener("change", () => {
         const idx = Number(inp.dataset.gramsIdx);
         state.pendingPlate[idx].grams = Math.max(5, Number(inp.value) || 50);
         renderPendingPlate();
       }));
+
       listEl.querySelectorAll(".slider-item-grams").forEach((sl) => sl.addEventListener("input", () => {
         const idx = Number(sl.dataset.sliderIdx);
         state.pendingPlate[idx].grams = Number(sl.value);
         renderPendingPlate();
       }));
+
       listEl.querySelectorAll(".btn-mult").forEach((b) => b.addEventListener("click", () => {
         const idx = Number(b.dataset.multIdx);
         const mult = Number(b.dataset.mult);
@@ -1633,76 +1523,261 @@ For EVERY visible food item on the plate:
       document.getElementById("plate-comp-labels").innerHTML = `<span>C: ${comp.cPct}%</span><span>P: ${comp.pPct}%</span><span>F: ${comp.fPct}%</span>`;
 
       const currentDay = getDayTotals(state.selectedDate);
-      const projKcal = currentDay.kcal + plateTotals.kcal;
-      const projCarbs = currentDay.carbs + plateTotals.carbs;
-      const projProtein = currentDay.protein + plateTotals.protein;
-      const projFat = currentDay.fat + plateTotals.fat;
-
-      document.getElementById("projected-kcal-pct").textContent = `${Math.round((projKcal / state.targets.kcal) * 100)}% of ${state.targets.kcal}`;
-      document.getElementById("proj-carbs").textContent = `${Math.round((projCarbs / state.targets.carbs) * 100)}%`;
-      document.getElementById("proj-protein").textContent = `${Math.round((projProtein / state.targets.protein) * 100)}%`;
-      document.getElementById("proj-fat").textContent = `${Math.round((projFat / state.targets.fat) * 100)}%`;
+      document.getElementById("projected-kcal-pct").textContent = `${Math.round(((currentDay.kcal + plateTotals.kcal) / state.targets.kcal) * 100)}% of ${state.targets.kcal}`;
+      document.getElementById("proj-carbs").textContent = `${Math.round(((currentDay.carbs + plateTotals.carbs) / state.targets.carbs) * 100)}%`;
+      document.getElementById("proj-protein").textContent = `${Math.round(((currentDay.protein + plateTotals.protein) / state.targets.protein) * 100)}%`;
+      document.getElementById("proj-fat").textContent = `${Math.round(((currentDay.fat + plateTotals.fat) / state.targets.fat) * 100)}%`;
     }
 
-    document.getElementById("btn-confirm-meal").addEventListener("click", async () => {
+    document.getElementById("btn-confirm-meal").addEventListener("click", () => {
       if (state.pendingPlate.length === 0) {
-        showToast("Add at least one food item first.", "amber");
+        showToast("Scan or add at least one food item first.", "amber");
         return;
       }
       const mealType = document.getElementById("meal-type-select").value;
       const newMeal = {
-        id: crypto.randomUUID(),
+        id: makeId(),
         mealType,
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
         items: state.pendingPlate.map((i) => ({
-          uid: i.uid,
-          name: i.name,
-          grams: i.grams,
-          approxPortion: i.approxPortion,
-          per100: i.per100
+          uid: i.uid, name: i.name, grams: i.grams, approxPortion: i.approxPortion, per100: i.per100
         }))
       };
 
       if (!state.logsByDate[state.selectedDate]) state.logsByDate[state.selectedDate] = [];
       state.logsByDate[state.selectedDate].push(newMeal);
       state.pendingPlate = [];
-      closeManualBar();
+      saveLogs();
       renderAll();
-      await saveDayToCloud(state.selectedDate);
+      showToast(`${mealType} logged!`, "emerald");
+      switchTab("dashboard");
+    });
+
+    // =========================================================================
+    // 8. SEPARATE CLEAN MANUAL PLATE TAB (ZERO SUBHEADINGS, 14 REGULAR FOODS)
+    // =========================================================================
+    function addToManualPlate(foodObj) {
+      const existing = state.manualPlate.find((i) => i.name.toLowerCase() === foodObj.name.toLowerCase());
+      const addGrams = foodObj.servingGrams || 100;
+      if (existing) {
+        existing.grams += addGrams;
+      } else {
+        state.manualPlate.push({
+          uid: makeId(),
+          name: foodObj.name,
+          grams: addGrams,
+          baseGrams: addGrams,
+          servingLabel: foodObj.servingLabel || `${addGrams}g`,
+          per100: { ...foodObj.per100 }
+        });
+      }
+      renderManualPlate();
+      showToast(`Added ${foodObj.name} to plate`, "emerald");
+    }
+
+    function renderManualFoodGrid() {
+      const inputEl = document.getElementById("manual-search-input");
+      const clearBtn = document.getElementById("btn-clear-manual-search");
+      const q = inputEl.value.trim().toLowerCase();
+      clearBtn.classList.toggle("hidden", !q);
+
+      const matches = !q
+        ? REGULAR_FOODS
+        : REGULAR_FOODS.filter((f) => f.name.toLowerCase().includes(q));
+
+      const gridEl = document.getElementById("manual-food-grid");
+      if (!matches.length) {
+        gridEl.innerHTML = `
+          <div class="sm:col-span-2 p-6 rounded-2xl bg-indigo-50/60 border border-indigo-200 text-center space-y-2.5">
+            <p class="text-xs sm:text-sm font-semibold text-slate-800">
+              "<strong>${escapeHtml(inputEl.value.trim())}</strong>" isn't in your short regular list.
+            </p>
+            <p class="text-xs text-slate-500">Tap <strong>✨ Search Online</strong> above to fetch nutrition for any dish, snack, or chocolate.</p>
+          </div>
+        `;
+        return;
+      }
+
+      gridEl.innerHTML = matches.map((f) => {
+        const kcal = Math.round((f.per100.kcal * f.servingGrams) / 100);
+        const prot = fmtNum((f.per100.protein * f.servingGrams) / 100);
+        return `
+          <button data-reg-id="${f.id}" class="btn-add-regular group text-left flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50/70 hover:bg-emerald-50/60 border border-slate-200 hover:border-emerald-300 transition">
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-slate-900 truncate">${escapeHtml(f.name)}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(f.servingLabel)} &bull; ${kcal} kcal &bull; ${prot}g P</div>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-white group-hover:bg-emerald-600 text-emerald-600 group-hover:text-white border border-emerald-200 group-hover:border-emerald-600 flex items-center justify-center font-extrabold text-base flex-shrink-0 transition">
+              +
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      gridEl.querySelectorAll(".btn-add-regular").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const f = REGULAR_FOODS.find((x) => x.id === btn.dataset.regId);
+          if (f) addToManualPlate(f);
+        });
+      });
+    }
+
+    function renderManualPlate() {
+      const listEl = document.getElementById("manual-plate-list");
+      const footerEl = document.getElementById("manual-plate-footer");
+      const countEl = document.getElementById("manual-plate-count");
+      const clearBtn = document.getElementById("btn-clear-manual-plate");
+
+      countEl.textContent = String(state.manualPlate.length);
+      clearBtn.classList.toggle("hidden", state.manualPlate.length === 0);
+
+      if (!state.manualPlate.length) {
+        footerEl.classList.add("hidden");
+        listEl.innerHTML = `
+          <div class="py-8 text-center">
+            <p class="text-xs font-semibold text-slate-500">Your plate is empty</p>
+            <p class="text-[11px] text-slate-400 mt-1">Tap <strong>+</strong> on any regular food or search online to add snacks &amp; chocolates.</p>
+          </div>
+        `;
+        return;
+      }
+
+      footerEl.classList.remove("hidden");
+      listEl.innerHTML = state.manualPlate.map((item, idx) => {
+        const sc = scaleNutrients(item.per100, item.grams);
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(item.name)}</div>
+                <div class="text-[11px] text-slate-500">${Math.round(sc.kcal)} kcal &bull; C:${fmtNum(sc.carbs)}g P:${fmtNum(sc.protein)}g F:${fmtNum(sc.fat)}g</div>
+              </div>
+              <button data-mp-del="${idx}" class="btn-mp-del text-slate-400 hover:text-rose-600 text-xs font-bold p-1">✕</button>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <input type="number" min="5" max="1500" value="${item.grams}" data-mp-grams="${idx}" class="input-mp-grams w-16 px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-center text-slate-800" />
+                <span class="text-[11px] text-slate-400">g</span>
+              </div>
+              <div class="flex items-center gap-1">
+                ${[0.5, 1, 1.5, 2].map((mult) => `
+                  <button data-mp-mult-idx="${idx}" data-mp-mult="${mult}" class="btn-mp-mult px-2 py-0.5 rounded-md bg-white hover:bg-emerald-50 border border-slate-200 text-[10px] font-bold text-slate-700">
+                    ${mult}x
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".btn-mp-del").forEach((b) => b.addEventListener("click", () => {
+        state.manualPlate.splice(Number(b.dataset.mpDel), 1);
+        renderManualPlate();
+      }));
+
+      listEl.querySelectorAll(".input-mp-grams").forEach((inp) => inp.addEventListener("change", () => {
+        const idx = Number(inp.dataset.mpGrams);
+        state.manualPlate[idx].grams = Math.max(5, Number(inp.value) || 50);
+        renderManualPlate();
+      }));
+
+      listEl.querySelectorAll(".btn-mp-mult").forEach((b) => b.addEventListener("click", () => {
+        const idx = Number(b.dataset.mpMultIdx);
+        const mult = Number(b.dataset.mpMult);
+        state.manualPlate[idx].grams = Math.max(5, Math.round((state.manualPlate[idx].baseGrams || 100) * mult));
+        renderManualPlate();
+      }));
+
+      const totals = sumItems(state.manualPlate);
+      const comp = getMacroComposition(totals);
+      document.getElementById("manual-plate-kcal").textContent = `${Math.round(totals.kcal)} kcal`;
+      document.getElementById("mp-bar-carbs").style.width = `${comp.cPct}%`;
+      document.getElementById("mp-bar-protein").style.width = `${comp.pPct}%`;
+      document.getElementById("mp-bar-fat").style.width = `${comp.fPct}%`;
+      document.getElementById("manual-plate-macros").innerHTML =
+        `<span>C: ${fmtNum(totals.carbs)}g</span><span>P: ${fmtNum(totals.protein)}g</span><span>F: ${fmtNum(totals.fat)}g</span>`;
+    }
+
+    document.getElementById("manual-search-input").addEventListener("input", renderManualFoodGrid);
+    document.getElementById("btn-clear-manual-search").addEventListener("click", () => {
+      document.getElementById("manual-search-input").value = "";
+      renderManualFoodGrid();
+    });
+
+    document.getElementById("btn-clear-manual-plate").addEventListener("click", () => {
+      state.manualPlate = [];
+      renderManualPlate();
+    });
+
+    document.getElementById("btn-manual-ai-search").addEventListener("click", async () => {
+      const inputEl = document.getElementById("manual-search-input");
+      const q = inputEl.value.trim();
+      if (!q) { showToast("Type any food, snack, or chocolate name first.", "amber"); return; }
+
+      const btn = document.getElementById("btn-manual-ai-search");
+      btn.disabled = true;
+      btn.textContent = "Searching...";
+      try {
+        const res = await searchFoodOnline(q);
+        addToManualPlate(res);
+        inputEl.value = "";
+        renderManualFoodGrid();
+      } catch (err) {
+        handleAiError(err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ Search Online";
+      }
+    });
+
+    document.getElementById("btn-log-manual-plate").addEventListener("click", () => {
+      if (!state.manualPlate.length) return;
+      const mealType = document.getElementById("manual-meal-type").value;
+      const newMeal = {
+        id: makeId(),
+        mealType,
+        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        items: state.manualPlate.map((i) => ({
+          uid: i.uid, name: i.name, grams: i.grams, approxPortion: `${i.grams}g`, per100: i.per100
+        }))
+      };
+
+      if (!state.logsByDate[state.selectedDate]) state.logsByDate[state.selectedDate] = [];
+      state.logsByDate[state.selectedDate].push(newMeal);
+      state.manualPlate = [];
+      saveLogs();
+      renderAll();
       showToast(`${mealType} logged to ${state.selectedDate}!`, "emerald");
       switchTab("dashboard");
     });
 
     // =========================================================================
-    // 8. RENDER DAILY 100% DASHBOARD, HISTORY & TARGETS
+    // 9. DAILY 100% DASHBOARD, HISTORY & TARGETS
     // =========================================================================
     function renderDashboard() {
       const totals = getDayTotals(state.selectedDate);
       const scores = computeScores(totals);
       const meals = state.logsByDate[state.selectedDate] || [];
 
-      // Mini summary on Scan tab
       document.getElementById("scan-today-score").textContent = `${scores.overall}% Overall`;
       document.getElementById("mini-kcal").textContent = `${Math.round((totals.kcal / state.targets.kcal) * 100)}%`;
       document.getElementById("mini-carbs").textContent = `${Math.round((totals.carbs / state.targets.carbs) * 100)}%`;
       document.getElementById("mini-protein").textContent = `${Math.round((totals.protein / state.targets.protein) * 100)}%`;
       document.getElementById("mini-fat").textContent = `${Math.round((totals.fat / state.targets.fat) * 100)}%`;
 
-      // Overall score ring
       document.getElementById("overall-score-ring").setAttribute("stroke-dasharray", `${scores.overall}, 100`);
       document.getElementById("overall-score-text").textContent = `${scores.overall}%`;
       document.getElementById("dash-macro-avg").textContent = `Macros: ${scores.macroAvg}%`;
       document.getElementById("dash-micro-avg").textContent = `Micros: ${scores.microAvg}%`;
       document.getElementById("dash-meals-count").textContent = `${meals.length} Meal${meals.length === 1 ? "" : "s"} Logged`;
 
-      // Section A: 5 Macros
       const macroColors = { kcal: "bg-emerald-600", carbs: "bg-indigo-600", protein: "bg-emerald-500", fat: "bg-amber-500", fiber: "bg-teal-600" };
       document.getElementById("dash-macros-grid").innerHTML = MACRO_KEYS.map((k) => {
         const meta = NUTRIENT_META[k];
         const val = totals[k] || 0;
         const target = state.targets[k] || 1;
         const pct = Math.round((val / target) * 100);
-        const barW = Math.min(100, pct);
         return `
           <div class="rounded-xl p-3.5 bg-slate-50 border border-slate-200/80 space-y-2">
             <div class="flex items-center justify-between">
@@ -1710,7 +1785,7 @@ For EVERY visible food item on the plate:
               <span class="text-xs font-extrabold ${pct >= 100 ? "text-emerald-700" : "text-slate-900"}">${pct}%</span>
             </div>
             <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-              <div class="${macroColors[k]} h-full rounded-full transition-all duration-500" style="width:${barW}%"></div>
+              <div class="${macroColors[k]} h-full rounded-full transition-all duration-500" style="width:${Math.min(100, pct)}%"></div>
             </div>
             <div class="text-[11px] font-medium text-slate-500">
               <strong class="text-slate-800">${fmtNum(val)}</strong> / ${target} ${meta.unit}
@@ -1719,7 +1794,6 @@ For EVERY visible food item on the plate:
         `;
       }).join("");
 
-      // Section B: Total Consumed Composition %
       const comp = getMacroComposition(totals);
       document.getElementById("donut-total-kcal").textContent = Math.round(totals.kcal);
       document.getElementById("donut-carbs").setAttribute("stroke-dasharray", `${comp.cPct} ${100 - comp.cPct}`);
@@ -1739,47 +1813,37 @@ For EVERY visible food item on the plate:
       document.getElementById("comp-g-protein").textContent = `${fmtNum(totals.protein)} g`;
       document.getElementById("comp-g-fat").textContent = `${fmtNum(totals.fat)} g`;
 
-      // Top Food Contributors
       const foodMap = {};
       meals.flatMap((m) => m.items || []).forEach((it) => {
-        const kcal = (it.per100.kcal * it.grams) / 100;
-        foodMap[it.name] = (foodMap[it.name] || 0) + kcal;
+        foodMap[it.name] = (foodMap[it.name] || 0) + ((it.per100?.kcal || 0) * it.grams) / 100;
       });
       const sortedFoods = Object.entries(foodMap).sort((a, b) => b[1] - a[1]).slice(0, 5);
       const contribEl = document.getElementById("top-contributors-list");
-      if (!sortedFoods.length) {
-        contribEl.innerHTML = `<p class="text-xs text-slate-400 italic">No foods logged for this date yet.</p>`;
-      } else {
-        contribEl.innerHTML = sortedFoods.map(([name, kcal]) => {
-          const share = totals.kcal > 0 ? Math.round((kcal / totals.kcal) * 100) : 0;
-          return `
-            <div class="space-y-1">
-              <div class="flex justify-between text-xs font-semibold">
-                <span class="text-slate-800 truncate pr-2">${name}</span>
-                <span class="text-slate-600 flex-shrink-0">${share}% (${Math.round(kcal)} kcal)</span>
+      contribEl.innerHTML = !sortedFoods.length
+        ? `<p class="text-xs text-slate-400 italic">No foods logged for this date yet.</p>`
+        : sortedFoods.map(([name, kcal]) => {
+            const share = totals.kcal > 0 ? Math.round((kcal / totals.kcal) * 100) : 0;
+            return `
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-semibold">
+                  <span class="text-slate-800 truncate pr-2">${escapeHtml(name)}</span>
+                  <span class="text-slate-600 flex-shrink-0">${share}% (${Math.round(kcal)} kcal)</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="bg-indigo-500 h-full rounded-full" style="width:${share}%"></div>
+                </div>
               </div>
-              <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                <div class="bg-indigo-500 h-full rounded-full" style="width:${share}%"></div>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
+            `;
+          }).join("");
 
-      // Section C: 13 Micronutrients + Lowest Gaps
       const microRows = MICRO_KEYS.map((k) => {
         const meta = NUTRIENT_META[k];
         const val = totals[k] || 0;
         const target = state.targets[k] || 1;
-        const pct = Math.round((val / target) * 100);
-        return { key: k, meta, val, target, pct };
+        return { key: k, meta, val, target, pct: Math.round((val / target) * 100) };
       });
 
-      const lowest3 = microRows
-        .filter((r) => !r.meta.isLimit)
-        .sort((a, b) => a.pct - b.pct)
-        .slice(0, 3);
-
+      const lowest3 = microRows.filter((r) => !r.meta.isLimit).sort((a, b) => a.pct - b.pct).slice(0, 3);
       document.getElementById("lowest-gaps-list").innerHTML = lowest3.map((g) => `
         <div class="bg-white rounded-xl p-2.5 border border-amber-200">
           <div class="flex justify-between font-bold text-slate-900">
@@ -1820,7 +1884,7 @@ For EVERY visible food item on the plate:
         listEl.innerHTML = `
           <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center">
             <p class="text-sm font-semibold text-slate-700">No meals logged for ${state.selectedDate}.</p>
-            <p class="text-xs text-slate-500 mt-1">Scan a plate or add foods from the Scan Plate tab.</p>
+            <p class="text-xs text-slate-500 mt-1">Scan a food or build a Manual Plate to get started.</p>
           </div>
         `;
       } else {
@@ -1831,13 +1895,13 @@ For EVERY visible food item on the plate:
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
               <div class="px-4 py-3 bg-slate-50 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span class="text-sm font-extrabold text-slate-900">${meal.mealType}</span>
-                  <span class="text-xs text-slate-500 ml-2">${meal.timestamp || ""}</span>
+                  <span class="text-sm font-extrabold text-slate-900">${escapeHtml(meal.mealType)}</span>
+                  <span class="text-xs text-slate-500 ml-2">${escapeHtml(meal.timestamp || "")}</span>
                 </div>
                 <div class="flex items-center gap-3">
                   <span class="text-xs font-bold text-emerald-700">${Math.round(mTotals.kcal)} kcal</span>
                   <span class="text-[11px] font-semibold text-slate-500">C:${comp.cPct}% P:${comp.pPct}% F:${comp.fPct}%</span>
-                  <button data-del-meal="${mIdx}" class="btn-del-meal text-xs font-semibold text-rose-600 hover:underline">Delete Meal</button>
+                  <button data-del-meal="${mIdx}" class="btn-del-meal text-xs font-semibold text-rose-600 hover:underline">Delete</button>
                 </div>
               </div>
               <div class="divide-y divide-slate-100">
@@ -1846,7 +1910,7 @@ For EVERY visible food item on the plate:
                   return `
                     <div class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                       <div class="min-w-0">
-                        <div class="font-bold text-slate-800">${it.name}</div>
+                        <div class="font-bold text-slate-800">${escapeHtml(it.name)}</div>
                         <div class="text-[11px] text-slate-500">${Math.round(sc.kcal)} kcal &bull; C:${fmtNum(sc.carbs)}g P:${fmtNum(sc.protein)}g F:${fmtNum(sc.fat)}g</div>
                       </div>
                       <div class="flex items-center gap-2">
@@ -1862,65 +1926,62 @@ For EVERY visible food item on the plate:
           `;
         }).join("");
 
-        listEl.querySelectorAll(".btn-del-meal").forEach((b) => b.addEventListener("click", async () => {
+        listEl.querySelectorAll(".btn-del-meal").forEach((b) => b.addEventListener("click", () => {
           state.logsByDate[state.selectedDate].splice(Number(b.dataset.delMeal), 1);
+          saveLogs();
           renderAll();
-          await saveDayToCloud(state.selectedDate);
           showToast("Meal deleted.", "amber");
         }));
 
-        listEl.querySelectorAll(".input-hist-grams").forEach((inp) => inp.addEventListener("change", async () => {
+        listEl.querySelectorAll(".input-hist-grams").forEach((inp) => inp.addEventListener("change", () => {
           const m = Number(inp.dataset.m), i = Number(inp.dataset.i);
           state.logsByDate[state.selectedDate][m].items[i].grams = Math.max(5, Number(inp.value) || 50);
+          saveLogs();
           renderAll();
-          await saveDayToCloud(state.selectedDate);
-          showToast("Portion updated & saved.", "emerald");
+          showToast("Portion updated.", "emerald");
         }));
 
-        listEl.querySelectorAll(".btn-del-hist-item").forEach((b) => b.addEventListener("click", async () => {
+        listEl.querySelectorAll(".btn-del-hist-item").forEach((b) => b.addEventListener("click", () => {
           const m = Number(b.dataset.m), i = Number(b.dataset.i);
           state.logsByDate[state.selectedDate][m].items.splice(i, 1);
           if (state.logsByDate[state.selectedDate][m].items.length === 0) {
             state.logsByDate[state.selectedDate].splice(m, 1);
           }
+          saveLogs();
           renderAll();
-          await saveDayToCloud(state.selectedDate);
         }));
       }
 
-      // Past Days List
       const dates = Object.keys(state.logsByDate)
         .filter((d) => (state.logsByDate[d] || []).length > 0)
         .sort((a, b) => b.localeCompare(a));
 
       const pastEl = document.getElementById("past-days-list");
-      if (!dates.length) {
-        pastEl.innerHTML = `<p class="text-xs text-slate-400 italic">No saved days yet.</p>`;
-      } else {
-        pastEl.innerHTML = dates.map((d) => {
-          const t = getDayTotals(d);
-          const sc = computeScores(t);
-          const active = d === state.selectedDate;
-          return `
-            <button data-switch-date="${d}" class="btn-switch-date w-full text-left p-3 rounded-xl border transition ${
-              active ? "bg-emerald-50 border-emerald-300" : "bg-slate-50 border-slate-200 hover:bg-white"
-            }">
-              <div class="flex justify-between items-center">
-                <span class="text-xs font-bold ${active ? "text-emerald-800" : "text-slate-900"}">${d}</span>
-                <span class="text-xs font-extrabold text-emerald-700">${Math.round(t.kcal)} kcal</span>
-              </div>
-              <div class="flex gap-2 mt-1 text-[11px] font-semibold text-slate-500">
-                <span>Macro: ${sc.macroAvg}%</span> &bull; <span>Micro: ${sc.microAvg}%</span>
-              </div>
-            </button>
-          `;
-        }).join("");
+      pastEl.innerHTML = !dates.length
+        ? `<p class="text-xs text-slate-400 italic">No saved days yet.</p>`
+        : dates.map((d) => {
+            const t = getDayTotals(d);
+            const sc = computeScores(t);
+            const active = d === state.selectedDate;
+            return `
+              <button data-switch-date="${d}" class="btn-switch-date w-full text-left p-3 rounded-xl border transition ${
+                active ? "bg-emerald-50 border-emerald-300" : "bg-slate-50 border-slate-200 hover:bg-white"
+              }">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-bold ${active ? "text-emerald-800" : "text-slate-900"}">${d}</span>
+                  <span class="text-xs font-extrabold text-emerald-700">${Math.round(t.kcal)} kcal</span>
+                </div>
+                <div class="flex gap-2 mt-1 text-[11px] font-semibold text-slate-500">
+                  <span>Macro: ${sc.macroAvg}%</span> &bull; <span>Micro: ${sc.microAvg}%</span>
+                </div>
+              </button>
+            `;
+          }).join("");
 
-        pastEl.querySelectorAll(".btn-switch-date").forEach((b) => b.addEventListener("click", () => {
-          setSelectedDate(b.dataset.switchDate);
-          switchTab("dashboard");
-        }));
-      }
+      pastEl.querySelectorAll(".btn-switch-date").forEach((b) => b.addEventListener("click", () => {
+        setSelectedDate(b.dataset.switchDate);
+        switchTab("dashboard");
+      }));
     }
 
     function renderTargets() {
@@ -1950,7 +2011,6 @@ For EVERY visible food item on the plate:
       const w = Number(document.getElementById("prof-weight").value) || 58;
       const h = Number(document.getElementById("prof-height").value) || 170.2;
       const act = Number(document.getElementById("prof-activity").value) || 1.375;
-      // Mifflin-St Jeor (Female)
       const bmr = Math.round(10 * w + 6.25 * h - 5 * age - 161);
       const tdee = Math.round((bmr * act) / 10) * 10;
       document.getElementById("calc-bmr").textContent = `${bmr.toLocaleString()} kcal`;
@@ -1962,7 +2022,7 @@ For EVERY visible food item on the plate:
       document.getElementById(id).addEventListener("input", updateBmrDisplay);
     });
 
-    document.getElementById("btn-apply-tdee").addEventListener("click", async () => {
+    document.getElementById("btn-apply-tdee").addEventListener("click", () => {
       const { tdee, age, w, h, act } = updateBmrDisplay();
       state.profile = { age, weight: w, height: h, activity: act };
       state.targets.kcal = tdee;
@@ -1970,32 +2030,32 @@ For EVERY visible food item on the plate:
       state.targets.fat = Math.round((tdee * 0.30) / 9);
       state.targets.carbs = Math.round((tdee - state.targets.protein * 4 - state.targets.fat * 9) / 4);
       state.targets.fiber = Math.round((tdee / 1000) * 14);
+      saveSettings();
       renderAll();
-      await saveSettingsToCloud();
       showToast(`Applied ${tdee} kcal baseline targets!`, "emerald");
     });
 
-    document.getElementById("btn-save-targets").addEventListener("click", async () => {
+    document.getElementById("btn-save-targets").addEventListener("click", () => {
       document.querySelectorAll(".target-input").forEach((inp) => {
         const k = inp.dataset.targetKey;
         const v = Number(inp.value);
         if (v > 0) state.targets[k] = v;
       });
+      saveSettings();
       renderAll();
-      await saveSettingsToCloud();
-      showToast("Daily 100% targets saved!", "emerald");
+      showToast("Daily targets saved!", "emerald");
     });
 
-    document.getElementById("btn-reset-defaults").addEventListener("click", async () => {
+    document.getElementById("btn-reset-defaults").addEventListener("click", () => {
       state.profile = { ...DEFAULT_PROFILE };
       state.targets = { ...DEFAULT_TARGETS };
+      saveSettings();
       renderAll();
-      await saveSettingsToCloud();
-      showToast("Reset to 21F / 58kg / 1900 kcal defaults.", "indigo");
+      showToast("Reset to defaults.", "indigo");
     });
 
     // =========================================================================
-    // 9. NAVIGATION & DATE SWITCHER
+    // 10. NAVIGATION & DATE SWITCHER
     // =========================================================================
     window.switchTab = function(tabName) {
       state.activeTab = tabName;
@@ -2010,10 +2070,15 @@ For EVERY visible food item on the plate:
       });
       document.querySelectorAll(".mobile-nav-tab").forEach((b) => {
         const active = b.dataset.tab === tabName;
-        b.className = `mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold ${
+        b.className = `mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold ${
           active ? "text-emerald-700 bg-emerald-50" : "text-slate-500"
         }`;
       });
+
+      if (tabName === "manual") {
+        renderManualFoodGrid();
+        renderManualPlate();
+      }
     };
 
     document.querySelectorAll(".nav-tab, .mobile-nav-tab").forEach((b) => {
@@ -2042,28 +2107,31 @@ For EVERY visible food item on the plate:
 
     function renderAll() {
       renderPendingPlate();
+      renderManualFoodGrid();
+      renderManualPlate();
       renderDashboard();
       renderHistory();
       renderTargets();
     }
 
     // =========================================================================
-    // 10. INITIALIZE APP
+    // 11. INITIALIZE APP
     // =========================================================================
+    loadLocalData();
+    updateOnlineAndKeyUI();
     document.getElementById("date-picker").value = state.selectedDate;
     renderHiddenExtras();
     switchTab("scan");
     renderAll();
-    initFirebase();
   </script>
   <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker
-        .register('./sw.js', { scope: './' })
-        .catch((err) => console.error('SW registration failed:', err));
-    });
-  }
-</script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker
+          .register('./sw.js', { scope: './' })
+          .catch((err) => console.error('SW registration failed:', err));
+      });
+    }
+  </script>
 </body>
 </html>

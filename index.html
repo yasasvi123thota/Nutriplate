@@ -198,12 +198,9 @@
                 Scan Any Food Online
               </button>
 
-              <div class="pt-1 border-t border-slate-100 flex items-center justify-between gap-2">
-                <button id="btn-sample-plate" class="flex-1 py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition">
-                  ✨ Try Sample Plate
-                </button>
-                <button onclick="switchTab('manual')" class="py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition">
-                  Manual Plate →
+              <div class="pt-1 border-t border-slate-100">
+                <button onclick="switchTab('manual')" class="w-full py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition">
+                  Go to Manual Plate →
                 </button>
               </div>
             </div>
@@ -1319,36 +1316,6 @@ For each item return: name, approxGrams, approxPortion, short portionReason, con
         clearTemporaryImage();
         scanLoader.classList.add("hidden");
       }
-    });
-
-    // Sample Plate Demo
-    document.getElementById("btn-sample-plate").addEventListener("click", () => {
-      const rice = REGULAR_FOODS.find((f) => f.name === "Steamed White Rice");
-      const pappu = REGULAR_FOODS.find((f) => f.name === "Andhra Tomato Pappu");
-      const curd = REGULAR_FOODS.find((f) => f.name === "Fresh Curd (Perugu)");
-
-      state.pendingPlate = [
-        {
-          uid: makeId(), name: rice.name, grams: 200, baseGrams: 200,
-          approxPortion: "~1.4 cups", portionReason: "Covers ~40% of plate",
-          confidence: 95, isDoubt: false, doubtReason: "", alternatives: [], per100: { ...rice.per100 }
-        },
-        {
-          uid: makeId(), name: pappu.name, grams: 150, baseGrams: 150,
-          approxPortion: "~1 katori", portionReason: "Medium katori",
-          confidence: 76, isDoubt: true,
-          doubtReason: "Looks like dal — confirm if Andhra Tomato Pappu or Toor Dal.",
-          alternatives: ["Toor Dal", "Sambar"], per100: { ...pappu.per100 }
-        },
-        {
-          uid: makeId(), name: curd.name, grams: 100, baseGrams: 100,
-          approxPortion: "~1 small bowl", portionReason: "Side curd bowl",
-          confidence: 96, isDoubt: false, doubtReason: "", alternatives: [], per100: { ...curd.per100 }
-        }
-      ];
-      document.getElementById("meal-type-select").value = "Lunch";
-      renderPendingPlate();
-      showToast("Sample plate loaded!", "amber");
     });
 
     // =========================================================================

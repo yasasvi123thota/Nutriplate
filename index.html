@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NutriPlate 100% — Online AI Food Scanner & Nutrient Tracker</title>
+  <title>NutriPlate 100% — Fast Online AI Food Scanner & Nutrient Tracker</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,7 +50,7 @@
           </div>
           <div>
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">NutriPlate 100%</h1>
-            <p class="text-[11px] font-medium text-slate-500">Online AI Food Scanner &bull; Macro &amp; Micro Tracker</p>
+            <p class="text-[11px] font-medium text-slate-500">Fast Online AI Food Scanner &bull; Macro &amp; Micro Tracker</p>
           </div>
         </div>
         <span id="online-badge-mobile" class="sm:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -116,11 +116,11 @@
         <div class="flex-1">
           <h3 class="text-xs sm:text-sm font-bold text-amber-950">Connect Online AI Camera (Home Food, Junk Food &amp; Chocolates)</h3>
           <p class="text-[11px] sm:text-xs text-amber-800 mt-0.5">
-            Paste a free Gemini API key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="underline font-bold">Google AI Studio</a> once. Saved privately on this device.
+            Paste your free Gemini API key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="underline font-bold">Google AI Studio</a> once. Saved privately on this device.
           </p>
         </div>
         <div class="flex items-center gap-2">
-          <input type="password" id="banner-api-key" placeholder="AIzaSy..." class="flex-1 sm:w-56 px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input type="password" id="banner-api-key" placeholder="AQ...." class="flex-1 sm:w-56 px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           <button id="btn-save-banner-key" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold whitespace-nowrap transition">
             Save Key
           </button>
@@ -134,11 +134,11 @@
             <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2">
               <div>
                 <h2 class="text-sm font-bold text-slate-900">Universal Online Food Camera</h2>
-                <p class="text-xs text-slate-500">Scans meals, street food, chips, fast food &amp; chocolates</p>
+                <p class="text-xs text-slate-500">Fast scan &bull; Photos are never saved</p>
               </div>
               <div class="flex items-center gap-1.5">
                 <span id="camera-ai-status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
-                  <span class="w-1.5 h-1.5 rounded-full bg-current"></span> Setup Key
+                  <span class="w-1.5 h-1.5 rounded-full bg-current"></span> Add API Key
                 </span>
                 <button id="btn-flip-cam" class="hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="Switch Front/Rear Camera">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
@@ -174,8 +174,8 @@
               <!-- Scanning Loader Overlay -->
               <div id="scan-loader" class="hidden absolute inset-0 z-20 bg-slate-900/85 backdrop-blur-sm flex flex-col items-center justify-center text-white p-6 text-center">
                 <div class="w-10 h-10 border-4 border-emerald-400 border-t-transparent rounded-full animate-spin mb-3"></div>
-                <p class="text-sm font-bold">Searching Food Online...</p>
-                <p class="text-xs text-slate-300 mt-1">Recognizing dishes, wrappers, chocolates, grams, macros &amp; 13 micros</p>
+                <p class="text-sm font-bold">Scanning Food Online...</p>
+                <p class="text-xs text-slate-300 mt-1">Recognizing dishes, wrappers, chocolates, grams &amp; nutrients</p>
               </div>
             </div>
 
@@ -246,7 +246,7 @@
             </div>
             <h3 class="text-base font-bold text-slate-900">Scan Any Food — Healthy or Junk</h3>
             <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mt-1.5">
-              Point your camera at rice &amp; curry, burgers, pizza, chips, street snacks, or chocolate bars like Dairy Milk or KitKat. Detected items and estimated grams appear here for quick confirmation.
+              Point your camera at rice &amp; curry, burgers, pizza, chips, street snacks, or chocolate bars like Dairy Milk or KitKat. Photos are analyzed instantly and discarded—never saved.
             </p>
             <p class="text-xs text-slate-400 mt-3">
               Eating your usual regular meal? Tap the separate <button onclick="switchTab('manual')" class="text-emerald-600 font-bold hover:underline">Manual Plate</button> tab.
@@ -568,12 +568,12 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-extrabold text-slate-900">Online AI Key (Gemini API)</h2>
-            <p class="text-xs text-slate-500">Enables online camera scanning and online food/chocolate search. Stored locally only on this device.</p>
+            <p class="text-xs text-slate-500">Enables fast online camera scanning and food/chocolate search. Stored locally only on this device.</p>
           </div>
           <span id="settings-key-status" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Not Set</span>
         </div>
         <div class="flex flex-col sm:flex-row gap-2">
-          <input type="password" id="settings-api-key" placeholder="Paste Gemini API key (AIzaSy...)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input type="password" id="settings-api-key" placeholder="Paste Gemini API key (AQ....)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           <button id="btn-save-settings-key" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
             Save Key
           </button>
@@ -722,8 +722,6 @@
 
     // =========================================================================
     // 2. SHORT, FOCUSED REGULAR FOODS LIST FOR MANUAL PLATE (14 ITEMS ONLY)
-    // Format: [name, servingGrams, servingLabel,
-    //   kcal, carbs, protein, fat, fiber, ca, fe, k, mg, zn, na, vitA, vitC, vitD, vitE, vitB6, folate, vitB12]
     // =========================================================================
     const RAW_REGULAR_FOODS = [
       ["Boiled Eggs", 100, "2 eggs", 155, 1.1, 12.6, 10.6, 0, 50, 1.2, 126, 10, 1.0, 124, 149, 0, 2.2, 1.0, 0.12, 44, 1.1],
@@ -758,7 +756,6 @@
 
     const REGULAR_FOODS = RAW_REGULAR_FOODS.map(toFoodObj);
 
-    // Self-contained Hidden Extras for Scanned Plate
     const HIDDEN_EXTRAS = [
       {
         label: "+1 tsp Ghee", name: "Desi Ghee", grams: 5,
@@ -783,7 +780,7 @@
     ];
 
     // =========================================================================
-    // 3. STATE & LOCAL STORAGE PERSISTENCE
+    // 3. STATE & LOCAL STORAGE PERSISTENCE (TEXT-ONLY — ZERO IMAGES STORED)
     // =========================================================================
     function makeId() {
       return (typeof crypto !== "undefined" && crypto.randomUUID)
@@ -809,8 +806,8 @@
       profile: { ...DEFAULT_PROFILE },
       targets: { ...DEFAULT_TARGETS },
       logsByDate: {},
-      pendingPlate: [],  // Camera scanned items
-      manualPlate: [],   // Manual Plate builder items
+      pendingPlate: [],
+      manualPlate: [],
       cameraStream: null,
       facingMode: "environment",
       capturedBase64: null,
@@ -855,7 +852,6 @@
       const isOnline = navigator.onLine;
       const hasKey = Boolean(state.apiKey);
 
-      // Header online badges
       const badgeClass = isOnline
         ? "bg-emerald-50 text-emerald-700 border-emerald-200"
         : "bg-rose-50 text-rose-700 border-rose-200";
@@ -867,7 +863,6 @@
         el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-current"></span> ${badgeText}`;
       });
 
-      // Camera card live AI pill
       const camStatus = document.getElementById("camera-ai-status");
       if (!isOnline) {
         camStatus.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700";
@@ -880,7 +875,6 @@
         camStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-current"></span> Add API Key`;
       }
 
-      // Banner & Settings tab
       document.getElementById("api-key-banner").classList.toggle("hidden", hasKey);
       const settingsStatus = document.getElementById("settings-key-status");
       settingsStatus.textContent = hasKey ? "Saved & Active" : "Not Set";
@@ -902,12 +896,17 @@
     window.addEventListener("online", updateOnlineAndKeyUI);
     window.addEventListener("offline", updateOnlineAndKeyUI);
 
-    document.getElementById("btn-save-banner-key").addEventListener("click", () => {
+    function handleBannerKeySave() {
       const val = document.getElementById("banner-api-key").value.trim();
       if (!val) { showToast("Paste your Gemini API key first.", "amber"); return; }
       saveApiKey(val);
       document.getElementById("banner-api-key").value = "";
       showToast("Online AI Camera connected!", "emerald");
+    }
+
+    document.getElementById("btn-save-banner-key").addEventListener("click", handleBannerKeySave);
+    document.getElementById("banner-api-key").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleBannerKeySave();
     });
 
     document.getElementById("btn-save-settings-key").addEventListener("click", () => {
@@ -940,7 +939,7 @@
       setTimeout(() => {
         el.classList.add("opacity-0", "translate-y-1");
         setTimeout(() => el.remove(), 300);
-      }, 3200);
+      }, 3400);
     }
 
     function emptyTotals() {
@@ -1004,22 +1003,39 @@
     }
 
     // =========================================================================
-    // 5. ONLINE GEMINI AI (UNIVERSAL FOOD, JUNK FOOD & CHOCOLATE RECOGNITION)
+    // 5. ONLINE GEMINI AI (FAST LOW-LATENCY VISION & FOOD SEARCH)
     // =========================================================================
-    async function callGemini(payload) {
+    async function callGemini(payload, isVision = false) {
       if (!navigator.onLine) throw new Error("OFFLINE");
       if (!state.apiKey) throw new Error("NO_API_KEY");
 
-      const models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-3-flash-preview"];
+      const models = [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "gemini-3.6-flash",
+        "gemini-2.5-flash-lite"
+      ];
       let lastError = null;
 
       for (const model of models) {
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+        const genConfig = { ...(payload.generationConfig || {}) };
+
+        if (model.startsWith("gemini-3")) {
+          genConfig.thinkingConfig = { thinkingLevel: "MINIMAL" };
+          if (isVision) genConfig.mediaResolution = "MEDIA_RESOLUTION_MEDIUM";
+        } else {
+          genConfig.thinkingConfig = { thinkingBudget: 0 };
+        }
+
         try {
           const resp = await fetch(apiUrl, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": state.apiKey
+            },
+            body: JSON.stringify({ ...payload, generationConfig: genConfig })
           });
           if (resp.status === 404) {
             lastError = new Error(`Model ${model} unavailable`);
@@ -1027,12 +1043,16 @@
           }
           if (!resp.ok) {
             const errText = await resp.text();
-            throw new Error(`HTTP ${resp.status}: ${errText.slice(0, 120)}`);
+            throw new Error(`HTTP ${resp.status}: ${errText.slice(0, 140)}`);
           }
           return await resp.json();
         } catch (err) {
           lastError = err;
-          if (String(err.message).includes("HTTP 400") || String(err.message).includes("HTTP 403")) {
+          if (
+            String(err.message).includes("API_KEY_INVALID") ||
+            String(err.message).includes("HTTP 401") ||
+            String(err.message).includes("HTTP 403")
+          ) {
             throw err;
           }
         }
@@ -1053,16 +1073,8 @@
     };
 
     async function analyzeFoodImageOnline(base64Data) {
-      const prompt = `Identify EVERY food, drink, snack, junk food, street food, dessert, or chocolate visible in this photo.
-Recognize all cuisines (home-cooked Indian/Andhra meals, restaurant dishes, fast food like pizza/burgers/fries/noodles, packaged snacks like Lay's/Kurkure/biscuits, and chocolates like Cadbury Dairy Milk, KitKat, Snickers, 5 Star, Perk, dark chocolate, pastries, ice cream).
-If a wrapper or brand label is visible, read the brand name and net weight accurately.
-For EVERY visible item return:
-1. name (clear dish or brand name)
-2. approxGrams (realistic numeric estimate in grams)
-3. approxPortion (e.g., "1 small bar (25g)", "1.5 cups", "2 pieces")
-4. portionReason (short visual cue)
-5. confidence (0-100), isDoubt (true if confidence < 85 or exact filling/oil/portion is uncertain), doubtReason, and 2-3 likely alternatives
-6. per100: realistic per-100g nutrition values for all 5 macros (kcal, carbs, protein, fat, fiber) and 13 micronutrients (ca, fe, k, mg, zn, na, vitA, vitC, vitD, vitE, vitB6, folate, vitB12).`;
+      const prompt = `Identify every visible food, drink, snack, junk food, or chocolate (read brand wrappers and net weight if visible, e.g., Dairy Milk, KitKat, Lay's, Maggi, or Indian/Andhra meals).
+For each item return: name, approxGrams, approxPortion, short portionReason, confidence (0-100), isDoubt (true if confidence < 85), brief doubtReason, up to 2 alternatives, and per100 macros + 13 micros.`;
 
       const payload = {
         contents: [{
@@ -1101,7 +1113,7 @@ For EVERY visible item return:
         }
       };
 
-      const result = await callGemini(payload);
+      const result = await callGemini(payload, true);
       const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
       if (!rawText) throw new Error("Empty AI response");
       const parsed = JSON.parse(rawText);
@@ -1112,17 +1124,17 @@ For EVERY visible item return:
         grams: Math.max(5, Math.round(item.approxGrams || 100)),
         baseGrams: Math.max(5, Math.round(item.approxGrams || 100)),
         approxPortion: item.approxPortion || "~1 serving",
-        portionReason: item.portionReason || "Estimated visually from photo",
+        portionReason: item.portionReason || "Estimated from photo",
         confidence: Math.min(100, Math.max(10, Math.round(item.confidence || 85))),
         isDoubt: Boolean(item.isDoubt || (item.confidence || 85) < 85),
         doubtReason: item.doubtReason || "",
-        alternatives: Array.isArray(item.alternatives) ? item.alternatives.slice(0, 3) : [],
+        alternatives: Array.isArray(item.alternatives) ? item.alternatives.slice(0, 2) : [],
         per100: item.per100 || emptyTotals()
       }));
     }
 
     async function searchFoodOnline(queryText) {
-      const prompt = `Provide accurate per-100g nutrition data for "${queryText}" (can be any home meal, Indian dish, fast food, packaged snack, or branded chocolate), plus a typical single servingGrams and servingLabel.`;
+      const prompt = `Return per-100g nutrition (5 macros + 13 micros), typical servingGrams, and servingLabel for "${queryText}".`;
       const payload = {
         contents: [{ role: "user", parts: [{ text: prompt }] }],
         generationConfig: {
@@ -1139,7 +1151,7 @@ For EVERY visible item return:
           }
         }
       };
-      const result = await callGemini(payload);
+      const result = await callGemini(payload, false);
       const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
       if (!rawText) throw new Error("Empty lookup response");
       return JSON.parse(rawText);
@@ -1157,7 +1169,7 @@ For EVERY visible item return:
     }
 
     // =========================================================================
-    // 6. CAMERA & PHOTO UPLOAD
+    // 6. FAST CAMERA & ZERO-SAVE PHOTO COMPRESSION
     // =========================================================================
     const videoEl = document.getElementById("camera-video");
     const previewEl = document.getElementById("captured-preview");
@@ -1169,18 +1181,43 @@ For EVERY visible item return:
     const btnScanPlate = document.getElementById("btn-scan-plate");
     const scanLoader = document.getElementById("scan-loader");
 
+    // Shrinks any frame/photo to max 512px JPEG (~25-45 KB) and wipes canvas immediately
+    function compressSourceToBase64(source, srcW, srcH, maxDim = 512, quality = 0.65) {
+      const scale = Math.min(1, maxDim / Math.max(srcW, srcH));
+      canvasEl.width = Math.max(1, Math.round(srcW * scale));
+      canvasEl.height = Math.max(1, Math.round(srcH * scale));
+      const ctx = canvasEl.getContext("2d");
+      ctx.drawImage(source, 0, 0, canvasEl.width, canvasEl.height);
+      const b64 = canvasEl.toDataURL("image/jpeg", quality).split(",")[1];
+      canvasEl.width = 0;
+      canvasEl.height = 0;
+      return b64;
+    }
+
+    // Wipes any temporary food image from RAM, preview, and canvas (never saved)
+    function clearTemporaryImage() {
+      state.capturedBase64 = null;
+      previewEl.removeAttribute("src");
+      previewEl.classList.add("hidden");
+      canvasEl.width = 0;
+      canvasEl.height = 0;
+      if (!state.cameraStream) {
+        idleEl.classList.remove("hidden");
+        btnScanPlate.disabled = true;
+      }
+    }
+
     async function startCamera() {
       try {
         stopCamera();
+        clearTemporaryImage();
         const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: state.facingMode, width: { ideal: 1280 }, height: { ideal: 960 } },
+          video: { facingMode: state.facingMode, width: { ideal: 640 }, height: { ideal: 480 } },
           audio: false
         });
         state.cameraStream = stream;
-        state.capturedBase64 = null;
         videoEl.srcObject = stream;
         videoEl.classList.remove("hidden");
-        previewEl.classList.add("hidden");
         idleEl.classList.add("hidden");
         btnFlipCam.classList.remove("hidden");
         camBtnLabel.textContent = "Stop Camera";
@@ -1195,6 +1232,7 @@ For EVERY visible item return:
         state.cameraStream.getTracks().forEach((t) => t.stop());
         state.cameraStream = null;
       }
+      videoEl.srcObject = null;
       videoEl.classList.add("hidden");
       btnFlipCam.classList.add("hidden");
       camBtnLabel.textContent = "Start Camera";
@@ -1216,20 +1254,27 @@ For EVERY visible item return:
 
     document.getElementById("input-upload-photo").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
+      e.target.value = "";
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
+
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
         stopCamera();
-        const dataUrl = reader.result;
-        state.capturedBase64 = dataUrl.split(",")[1];
-        previewEl.src = dataUrl;
+        const b64 = compressSourceToBase64(img, img.naturalWidth, img.naturalHeight, 512, 0.65);
+        URL.revokeObjectURL(objectUrl);
+        state.capturedBase64 = b64;
+        previewEl.src = `data:image/jpeg;base64,${b64}`;
         previewEl.classList.remove("hidden");
         idleEl.classList.add("hidden");
         btnScanPlate.disabled = false;
-        showToast("Photo ready! Tap 'Scan Any Food Online'.", "indigo");
+        showToast("Photo compressed & ready (not saved). Tap 'Scan Any Food Online'.", "indigo");
       };
-      reader.readAsDataURL(file);
-      e.target.value = "";
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        showToast("Could not read that image.", "rose");
+      };
+      img.src = objectUrl;
     });
 
     btnScanPlate.addEventListener("click", async () => {
@@ -1245,25 +1290,21 @@ For EVERY visible item return:
 
       let b64 = state.capturedBase64;
       if (state.cameraStream && videoEl.videoWidth > 0) {
-        canvasEl.width = Math.min(1024, videoEl.videoWidth);
-        canvasEl.height = Math.round((canvasEl.width / videoEl.videoWidth) * videoEl.videoHeight);
-        canvasEl.getContext("2d").drawImage(videoEl, 0, 0, canvasEl.width, canvasEl.height);
-        const dataUrl = canvasEl.toDataURL("image/jpeg", 0.85);
-        b64 = dataUrl.split(",")[1];
-        previewEl.src = dataUrl;
-        previewEl.classList.remove("hidden");
-        videoEl.classList.add("hidden");
+        b64 = compressSourceToBase64(videoEl, videoEl.videoWidth, videoEl.videoHeight, 512, 0.65);
         stopCamera();
-        state.capturedBase64 = b64;
       }
       if (!b64) {
         showToast("Start camera or upload a photo first.", "amber");
         return;
       }
 
+      // Wipe temporary image immediately before awaiting network so nothing lingers
+      clearTemporaryImage();
       scanLoader.classList.remove("hidden");
+
       try {
         const detected = await analyzeFoodImageOnline(b64);
+        b64 = null;
         if (!detected.length) {
           showToast("No food detected. Try clearer lighting or use Manual Plate.", "amber");
         } else {
@@ -1272,8 +1313,10 @@ For EVERY visible item return:
           showToast(`Found ${detected.length} item${detected.length === 1 ? "" : "s"}!`, "emerald");
         }
       } catch (err) {
+        b64 = null;
         handleAiError(err);
       } finally {
+        clearTemporaryImage();
         scanLoader.classList.add("hidden");
       }
     });
@@ -1338,7 +1381,7 @@ For EVERY visible item return:
       renderPendingPlate();
     });
 
-    document.getElementById("btn-scan-quick-ai").addEventListener("click", async () => {
+    async function handleScanQuickAdd() {
       const inp = document.getElementById("scan-quick-ai-input");
       const q = inp.value.trim();
       if (!q) { showToast("Type any food or chocolate name first.", "amber"); return; }
@@ -1361,6 +1404,11 @@ For EVERY visible item return:
         btn.disabled = false;
         btn.textContent = "✨ Add Online";
       }
+    }
+
+    document.getElementById("btn-scan-quick-ai").addEventListener("click", handleScanQuickAdd);
+    document.getElementById("scan-quick-ai-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleScanQuickAdd();
     });
 
     function renderPendingPlate() {
@@ -1699,18 +1747,7 @@ For EVERY visible item return:
         `<span>C: ${fmtNum(totals.carbs)}g</span><span>P: ${fmtNum(totals.protein)}g</span><span>F: ${fmtNum(totals.fat)}g</span>`;
     }
 
-    document.getElementById("manual-search-input").addEventListener("input", renderManualFoodGrid);
-    document.getElementById("btn-clear-manual-search").addEventListener("click", () => {
-      document.getElementById("manual-search-input").value = "";
-      renderManualFoodGrid();
-    });
-
-    document.getElementById("btn-clear-manual-plate").addEventListener("click", () => {
-      state.manualPlate = [];
-      renderManualPlate();
-    });
-
-    document.getElementById("btn-manual-ai-search").addEventListener("click", async () => {
+    async function handleManualOnlineSearch() {
       const inputEl = document.getElementById("manual-search-input");
       const q = inputEl.value.trim();
       if (!q) { showToast("Type any food, snack, or chocolate name first.", "amber"); return; }
@@ -1729,7 +1766,21 @@ For EVERY visible item return:
         btn.disabled = false;
         btn.textContent = "✨ Search Online";
       }
+    }
+
+    document.getElementById("manual-search-input").addEventListener("input", renderManualFoodGrid);
+    document.getElementById("manual-search-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleManualOnlineSearch();
     });
+    document.getElementById("btn-clear-manual-search").addEventListener("click", () => {
+      document.getElementById("manual-search-input").value = "";
+      renderManualFoodGrid();
+    });
+    document.getElementById("btn-clear-manual-plate").addEventListener("click", () => {
+      state.manualPlate = [];
+      renderManualPlate();
+    });
+    document.getElementById("btn-manual-ai-search").addEventListener("click", handleManualOnlineSearch);
 
     document.getElementById("btn-log-manual-plate").addEventListener("click", () => {
       if (!state.manualPlate.length) return;
